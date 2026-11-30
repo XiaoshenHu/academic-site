@@ -23,6 +23,7 @@
     </style>
 </noscript>
     <link type="image/png" rel="icon" sizes="96x96" href="../../../assets/brand/team-symbol.png">
+    <link rel="stylesheet" href="../../../css/frontier-figure.min.ec197dda9fdd94b182917c89800b2c3bd1a211e37d513824dc8ae85ed5688680.css">
     <script>
         try {
             if (localStorage.getItem("pref-theme") === "dark") {
@@ -92,6 +93,18 @@
 <p><strong>地面反作用力的误差。</strong> 输入完整的全身运动学时，垂直、前后、内外侧三个方向整条力曲线的平均绝对误差分别为体重的 3.2%、1.2% 和 0.7%，垂直力峰值误差为体重的 3.7%。垂直和内外侧力曲线的误差较两种网络基线有统计学差异，前后向曲线总体比较的 P 值为 0.26。作者基于各研究内所有合格步态周期计算误差，再对 14 项研究等权汇总。一项骨关节炎测试数据集的垂直曲线误差为体重的 3.8%。一名卒中后参与者的相应误差为 10.1%，提示训练资料未充分覆盖的步态可能出现偏差。单例结果不足以估计卒中群体的误差（图 3、补充表 1）。<a href="https://www.nature.com/articles/s41551-025-01565-8#Fig3">期刊正式版图 3</a> · <a href="https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41551-025-01565-8/MediaObjects/41551_2025_1565_MOESM1_ESM.pdf">补充材料</a></p>
 <p><strong>缺失哪一处运动学很重要。</strong> 对垂直力峰值，模拟遮蔽双髋运动学后，平均绝对误差较完整输入约增加体重的 2.2%。遮蔽双膝时，按论文报告精度，增量接近零。同样遮蔽双膝时，补全的右、左膝角度平均绝对误差分别为 4.8° 和 5.0°。因此，即使力峰值误差接近完整输入，也需要分别核对生成的关节角和受力曲线。原文在已采集且质控合格的运动学上遮蔽整组变量。这种比较衡量了理想输入缺失时的表现，真实摄像或惯性传感器还可能产生时移和系统性误差（图 4、补充表 3）。</p>
 <p><strong>躯干侧摆与膝内收力矩。</strong> 来自留出研究的 10 名参与者都做了常态步行和增大同侧躯干侧摆的步行。作者以常态步行为起点合成更大侧摆，用生成的运动学和地面反作用力计算左膝外部内收力矩。峰值从各条件的组平均力矩曲线提取。与常态相比，实测第一峰下降 1.3%（以体重与身高乘积归一化），三个合成侧摆条件下降 0.5%–1.1%。实测第二峰下降 0.8%，合成条件下降 0.9%–1.0%。模型复现了下降方向，两个峰的下降幅度分别偏小和偏大。归一化后报告的是绝对差值，不能把数值解读成相对于基线峰值的百分比下降（图 5、图 6）。<a href="https://www.nature.com/articles/s41551-025-01565-8#Fig6">期刊正式版图 6</a></p>
+<figure class="frontier-figure">
+    <a class="frontier-figure-image" href="../../../research/frontiers/pmid-41491893/preprint-figure-3.webp" aria-label="查看原尺寸：左图为支撑期躯干侧摆角，右图为左膝外部内收力矩。蓝色虚线表示三个模型条件，灰色与棕色实线分别为正常步行和大侧摆实测。">
+        <img src="../../../research/frontiers/pmid-41491893/preprint-figure-3.webp" alt="左图为支撑期躯干侧摆角，右图为左膝外部内收力矩。蓝色虚线表示三个模型条件，灰色与棕色实线分别为正常步行和大侧摆实测。" width="2716" height="1247" loading="lazy" decoding="async">
+        <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
+    </a>
+    <figcaption class="frontier-figure-caption">
+        <p>躯干侧摆与左膝外部内收力矩。实线为 10 名受试者的组平均实测曲线，测量条件的阴影表示 ±1 个标准差。虚线为三个合成侧摆条件。右图的力矩以体重与身高乘积归一化。</p>
+        <p class="frontier-figure-credit">
+            Tan 等，Research Square 预印本 v1 图 3（对应正式发表版图 6） · 图自 PDF 提取 · <a href="https://doi.org/10.21203/rs.3.rs-6206222/v1">图表来源</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+    </figcaption>
+</figure>
 <h2 id="局限与替代解释">局限与替代解释</h2>
 <p>训练资料中已有一项跑台双侧侧摆研究，因此留出实验检验了模型能否迁移至地面同侧侧摆，尚未验证模型对其他种类的动作改变也有同等表现。合成过程受常态步行的关节运动约束，膝内收力矩由力和力臂推导。它可以作为负荷相关代理指标，仍不足以估计膝内侧间室的实际接触力，也没有提供疼痛或康复功能的干预终点。</p>
 <p>训练和测试的运动学输入来自标记式动作捕捉。作者关闭了基于力台的运动学调参，但在跑台数据预处理中用垂直力判定用于估计带速的支撑阶段，评估垂直力峰值时也用实测力识别步态周期。若要在没有力台的场景实施，需要独立获得带速或用可部署的步态事件算法，并重新估计全流程误差。文章没有验证手机视频和不可控光线下的数据能达到同样精度。</p>
