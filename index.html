@@ -22,47 +22,15 @@
         }
 
     </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --code-block-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
-        }
-
-    </style>
 </noscript>
 	<meta name="generator" content="Hugo 0.170.1">
 <link rel="icon" href="data:,">
 </head>
 
-<body class="list" id="top">
+<body class="list dark" id="top">
 <script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
-    } else if (localStorage.getItem("pref-theme") === "light") {
+    if (localStorage.getItem("pref-theme") === "light") {
         document.body.classList.remove('dark')
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
     }
 
 </script>
@@ -118,37 +86,41 @@
         </ul>
     </nav>
 </header>
-<main class="main"><div class="profile">
-    <div class="profile_inner">
-        <h1>个人学术网站</h1>
-        <span></span><div class="social-icons" >
-</div>
-
-        <div class="buttons">
-            <a class="button" href="./about/index.html" rel="noopener" title="个人简介">
-                <span class="button-inner">
-                    个人简介
-                </span>
-            </a>
-            <a class="button" href="./research/index.html" rel="noopener" title="研究与代表成果">
-                <span class="button-inner">
-                    研究与代表成果
-                </span>
-            </a>
-            <a class="button" href="./teaching/index.html" rel="noopener" title="教学与资源">
-                <span class="button-inner">
-                    教学与资源
-                </span>
-            </a>
-            <a class="button" href="./contact/index.html" rel="noopener" title="联系与合作">
-                <span class="button-inner">
-                    联系与合作
-                </span>
-            </a>
-        </div>
+<main class="main">
+<section class="hero" aria-labelledby="site-title">
+    <img class="hero-art" src="./media/cell-hero.webp" width="1440" height="960" alt="" fetchpriority="high" decoding="async">
+    <div class="hero-copy">
+        <h1 id="site-title"><span>个人</span><span class="hero-accent">学术网站</span></h1>
     </div>
-</div>
-
+</section>
+<nav class="section-nav" aria-label="栏目目录">
+    <ul class="sections">
+        <li>
+            <a href="./about/index.html">
+                <span class="section-icon section-icon--profile" aria-hidden="true"></span>
+                <span>个人简介</span>
+            </a>
+        </li>
+        <li>
+            <a href="./research/index.html">
+                <span class="section-icon section-icon--research" aria-hidden="true"></span>
+                <span>研究与代表成果</span>
+            </a>
+        </li>
+        <li>
+            <a href="./teaching/index.html">
+                <span class="section-icon section-icon--teaching" aria-hidden="true"></span>
+                <span>教学与资源</span>
+            </a>
+        </li>
+        <li>
+            <a href="./contact/index.html">
+                <span class="section-icon section-icon--contact" aria-hidden="true"></span>
+                <span>联系与合作</span>
+            </a>
+        </li>
+    </ul>
+</nav>
     </main>
 
 
