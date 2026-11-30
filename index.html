@@ -5,12 +5,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="noindex, nofollow">
-<title>个人学术网站</title>
+<title>骨关节力学感知与康复研究团队</title>
 
 <meta name="description" content="">
 <meta name="author" content="">
 <link rel="canonical" href="./">
-<link href="./assets/css/stylesheet.css" rel="preload stylesheet" as="style">
+<link href="./assets/css/stylesheet.f4f9f7171b6da5c0fd0eedff4c5a5d93d307d07a0c1913b0909b5281892ccf65.css" rel="preload stylesheet" as="style">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" hreflang="zh" href="./">
@@ -27,10 +27,10 @@
 <link rel="icon" href="data:,">
 </head>
 
-<body class="list dark" id="top">
+<body class="list" id="top">
 <script>
-    if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
     }
 
 </script>
@@ -38,7 +38,7 @@
 <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="./index.html" accesskey="h" title="个人学术网站 (Alt + H)">个人学术网站</a>
+            <a href="./index.html" accesskey="h" title="BJM-R Lab (Alt + H)">BJM-R Lab</a>
             <div class="logo-switches">
                 <button id="theme-toggle" aria-label="切换浅色和深色模式" accesskey="t" title="(Alt + T)">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -64,22 +64,22 @@
         </div>
         <ul id="menu">
             <li>
-                <a href="./about/index.html" title="个人简介">
-                    <span>简介</span>
+                <a href="./about/index.html" title="团队简介">
+                    <span>团队简介</span>
                 </a>
             </li>
             <li>
-                <a href="./research/index.html" title="研究与代表成果">
+                <a href="./research/index.html" title="研究">
                     <span>研究</span>
                 </a>
             </li>
             <li>
-                <a href="./teaching/index.html" title="教学与资源">
-                    <span>教学</span>
+                <a href="./teaching/index.html" title="课程">
+                    <span>课程</span>
                 </a>
             </li>
             <li>
-                <a href="./contact/index.html" title="联系与合作">
+                <a href="./contact/index.html" title="联系">
                     <span>联系</span>
                 </a>
             </li>
@@ -87,40 +87,33 @@
     </nav>
 </header>
 <main class="main">
-<section class="hero" aria-labelledby="site-title">
-    <img class="hero-art" src="./media/cell-hero.webp" width="1440" height="960" alt="" fetchpriority="high" decoding="async">
-    <div class="hero-copy">
-        <h1 id="site-title"><span>个人</span><span class="hero-accent">学术网站</span></h1>
-    </div>
+<section class="team-hero" aria-labelledby="team-title">
+    <div id="team-network" class="team-network" aria-hidden="true"></div>
+    <h1 id="team-title">骨关节力学感知与康复研究团队</h1>
+    <p class="team-english-name" lang="en">Bone and Joint Mechanosensing and Rehabilitation Research Team</p>
 </section>
-<nav class="section-nav" aria-label="栏目目录">
-    <ul class="sections">
-        <li>
-            <a href="./about/index.html">
-                <span class="section-icon section-icon--profile" aria-hidden="true"></span>
-                <span>个人简介</span>
-            </a>
-        </li>
-        <li>
-            <a href="./research/index.html">
-                <span class="section-icon section-icon--research" aria-hidden="true"></span>
-                <span>研究与代表成果</span>
-            </a>
-        </li>
-        <li>
-            <a href="./teaching/index.html">
-                <span class="section-icon section-icon--teaching" aria-hidden="true"></span>
-                <span>教学与资源</span>
-            </a>
-        </li>
-        <li>
-            <a href="./contact/index.html">
-                <span class="section-icon section-icon--contact" aria-hidden="true"></span>
-                <span>联系与合作</span>
-            </a>
-        </li>
-    </ul>
-</nav>
+<div class="team-sections">
+      <section class="team-section">
+          <h2><a href="./research/index.html">研究</a></h2>
+<ul class="team-section-links">
+    <li><a href="./research/frontiers/index.html">学术前沿</a></li>
+    <li><a href="./research/team-research/index.html">团队研究</a></li>
+</ul>
+
+      </section>
+      <section class="team-section">
+          <h2><a href="./teaching/index.html">课程</a></h2>
+<ul class="team-section-links">
+    <li><a href="./teaching/functional-assessment/index.html">康复功能评定学</a></li>
+    <li><a href="./teaching/rehabilitation-therapy/index.html">康复疗法学</a></li>
+    <li><a href="./teaching/tcm-clinical-rehabilitation/index.html">中医临床康复学</a></li>
+    <li><a href="./teaching/other/index.html">其他</a></li>
+</ul>
+
+      </section>
+</div>
+<script src="./vendor/particles/particles.min.js" defer></script>
+<script src="./js/team-network.js" defer></script>
     </main>
 
 
