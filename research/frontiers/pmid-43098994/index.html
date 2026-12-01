@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>全身 CT 分割如何利用不完整的标注 | 骨关节力学感知与康复研究团队</title>
+<meta name="keywords" content="">
+<meta name="description" content="读懂 CADS 怎样统一解剖标签、筛查自动标注，并用独立测试判断模型哪里进步、哪里还会出错。">
+<meta name="author" content="">
+<link rel="canonical" href="../../../research/frontiers/pmid-43098994/">
+<link href="../../../assets/css/stylesheet.7158539aa19beaa39b73bb93b1efa0982b625d593f1291fe08b00514ca24c87f.css" rel="preload stylesheet" as="style">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh" href="../../../research/frontiers/pmid-43098994/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+    <link type="image/png" rel="icon" sizes="96x96" href="../../../assets/brand/team-symbol.png">
+    <link rel="stylesheet" href="../../../css/frontier-figure.min.ec197dda9fdd94b182917c89800b2c3bd1a211e37d513824dc8ae85ed5688680.css">
+    <script>
+        try {
+            if (localStorage.getItem("pref-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch {}
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+    <div class="site-shell header-layout">
+        <a class="site-brand" href="../../../index.html" aria-label="BJM-R Lab 首页">
+            <img class="site-brand-symbol" src="../../../assets/brand/team-symbol.png" alt="" width="96" height="96">
+            <span>BJM-R Lab</span>
+        </a>
+        <nav class="primary-nav" aria-label="主导航">
+            <ul>
+                <li><a href="../../../about/index.html">团队简介</a></li>
+                <li><a href="../../../research/index.html" class="is-ancestor">研究</a></li>
+                <li><a href="../../../teaching/index.html">课程</a></li>
+                <li><a href="../../../contact/index.html">联系</a></li>
+            </ul>
+        </nav>
+        <button class="theme-button" type="button" id="team-theme-toggle" aria-label="深色模式" aria-pressed="false" hidden>深色</button>
+    </div>
+</header>
+
+    <main id="main-content" class="site-shell site-main" tabindex="-1">
+
+<nav class="page-trail" aria-label="面包屑">
+    <ol>
+        <li><a href="../../../index.html">首页</a></li>
+        <li><a href="../../../research/index.html">研究</a></li>
+        <li><a href="../../../research/frontiers/index.html">学术前沿</a></li>
+    </ol>
+</nav>
+
+<article class="frontier-article" aria-labelledby="story-title">
+    <header class="frontier-article-head">
+        <a class="frontier-category" href="../../../research/frontiers/ai-methods/index.html">AI方法学进展</a>
+        <h1 id="story-title">全身 CT 分割如何利用不完整的标注</h1>
+        <p class="frontier-intro">读懂 CADS 怎样统一解剖标签、筛查自动标注，并用独立测试判断模型哪里进步、哪里还会出错。</p>
+        <p class="frontier-stamp">
+            <span>精读发布 <time datetime="2026-12-01">2026-12-01</time></span>
+            <span>AI模型开发与验证</span>
+                    <span>回顾</span>
+        </p>
+    </header>
+    <section class="frontier-source" aria-labelledby="frontier-source-title">
+        <h2 id="frontier-source-title">原文信息</h2>
+        <p class="frontier-paper-title" lang="en">CADS: a comprehensive anatomical dataset and segmentation for whole-body anatomy in computed tomography</p>
+        <p>Xu M, Navarro F, Fritsak M, et al. · <cite>Nature Communications</cite> · 2026-10-28 · 12043</p>
+        <ul>
+            <li><a href="https://doi.org/10.1038/s41467-026-78732-1">DOI 10.1038/s41467-026-78732-1</a></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/43098994/">PubMed 43098994</a></li>
+            <li><a href="https://www.nature.com/articles/s41467-026-78732-1">阅读原文</a></li>
+        </ul>
+    </section>
+    <div class="frontier-prose">
+        <h2 id="为什么值得读">为什么值得读</h2>
+<p>用多个医院的影像训练分割模型，首先要解决边界画法不统一的问题。同是凭 CT 勾画股骨，扫描有时只覆盖一部分，股骨和髋骨交界处也可能因标注规则不同而出现重叠。模型如果把这些差异当成解剖事实，增加训练量也可能复制原有错误。Xu 等人在《Nature Communications》发表的 CADS 研究整合了来自 100 多个影像中心的 22,022 个 CT 体积，构建了覆盖 167 个解剖目标的标签体系，并用同属 nnU-Net 框架的模型做对照。对骨关节影像来说，这项研究提供了两条可验证的路径。一条是用保留来源信息的自动标注补齐训练数据，另一条是复查模型评估所用的参考轮廓。</p>
+<h2 id="研究设计与对照">研究设计与对照</h2>
+<p>研究回顾性汇集不同来源的 CT。约 79% 的扫描起初没有标注，已有标注也常只覆盖少数结构。作者先按 SNOMED CT 术语对齐解剖名称、范围和组织交界处的处理规则，再让多个模型为缺少标注的结构生成伪标签。部分伪标签经过形状质控。该方法把分割轮廓转为能描述连续表面的距离表示，与学习到的形状分布对照，筛除形态明显不合理的结果。作者用开发集内留出的数据，按结构选择用于组装伪标签的中间模型，并优先保留已有的可用参考标注。167 个结构中，52 个可用跨来源的验证数据，另外 115 个用同来源的留出数据。最终 CADS 在组装完成的标签上重训，再用独立测试扫描评价。最终标签包含已有参考标注和模型推断的轮廓，两者在训练数据中的可信度会随结构和来源而异。</p>
+<p>模型分别处理头部至膝部范围内的不同区域，以 TotalSegmentator v2.4.0 为主要对照。评价数据包括 18 个公开数据集的测试部分和苏黎世大学医院独立放疗队列。开发与测试按扫描划分。主要公开测试集是从开发阶段所涉数据来源中留出的独立扫描，次要测试集只有部分结构的参考标注。比较时只纳入解剖定义一致、具有参考标注的样本。Dice 衡量预测与参考标注的重叠程度，越高表示重叠越好。HD95 是第 95 百分位 Hausdorff 距离，单位为毫米，越低表示两个分割表面在这项指标上越接近。按补充说明 5.1，参考分割体积超过该结构参考中位体积的 10% 且预测为空时，Dice 记为 0，HD95 按图像对角线长度计罚。参考体积不超过阈值的病例与结构组合予以排除。</p>
+<h2 id="关键结果与证据强度">关键结果与证据强度</h2>
+<p>排除面部后，两个模型在公开测试合并数据中共有 117 个可比较结构。以结构为单位等权汇总，CADS 的平均 Dice 为 <strong>90.52%</strong>（95% CI 88.12%–92.41%），TotalSegmentator 为 <strong>88.12%</strong>（95% CI 85.18%–90.48%），相差 <strong>2.40 个百分点</strong>。同一口径下，平均 HD95 分别为 <strong>4.36 mm</strong> 和 <strong>7.38 mm</strong>。分数据集看，CADS 在 18 个公开测试集中的 15 个获得更高的平均 Dice，在 16 个获得更低的平均 HD95。图 4b 也显示差异随数据集改变。在胸部 CT 的 EMPIRE10 数据集中，CADS 的平均 Dice 反而低约 6.49 个百分点。上述置信区间分别对应两个模型的平均 Dice，论文在此处未给出两模型总体差值的置信区间。</p>
+<figure class="frontier-figure">
+    <a class="frontier-figure-image" href="../../../research/frontiers/pmid-43098994/figure-4.webp" aria-label="查看原尺寸：原论文图4。a 比较全体公开测试及其子集的 Dice 和 HD95，b 展示18个公开测试数据集的分项结果，c 比较苏黎世大学医院队列的结构级 Dice。">
+        <img src="../../../research/frontiers/pmid-43098994/figure-4.webp" alt="原论文图4。a 比较全体公开测试及其子集的 Dice 和 HD95，b 展示18个公开测试数据集的分项结果，c 比较苏黎世大学医院队列的结构级 Dice。" width="1600" height="1107" loading="lazy" decoding="async">
+        <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
+    </a>
+    <figcaption class="frontier-figure-caption">
+        <p>原论文图 4。a 面板比较两模型在公开测试中的表现，合并测试覆盖 117 个共有结构。柱上误差线是结构间标准差。b 面板按 18 个公开数据集比较 Dice 与 HD95，c 面板展示放疗队列 2,864 个 CT 扫描中的结构级比较。</p>
+        <p class="frontier-figure-credit">
+            Xu M, Navarro F, Fritsak M, et al. Nature Communications 17, 12043 (2026), Figure 4。原图按比例缩放并转为 WebP。 · <a href="https://www.nature.com/articles/s41467-026-78732-1#Fig4">图表来源</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+    </figcaption>
+</figure>
+<p>基准复核对骨科读者尤其有用。作者检查了 TotalSegmentator 测试数据中的 4,597 个“病例—结构”组合，认可并保留 3,002 个用于主要评价，又请放射科医师修订了被排除组合中的 72 个，覆盖 9 种结构。原文图 5a 用肋椎关节为例，展示肋骨终点与相邻椎骨分界的画法如何改变参考轮廓。遇到模型分数低时，先复核预测和参考标注的解剖依据，可以区分漏分与边界定义不一致。补充表 23 另列 6 组独立外部队列，共 1,160 个 CT 扫描。其中，排除与训练来源重叠的子队列后，CTPelvic1K 保留 CLINIC 与 CLINIC-metal 的 117 次扫描。CADS 和对照在骶骨、双侧髋骨及 L1–L5 的结构宏平均 Dice 分别为 92.5% 和 90.3%。这项结果落在明确的骨性结构和 CT 场景内。</p>
+<h2 id="局限与替代解释">局限与替代解释</h2>
+<p>两种模型同属 nnU-Net 框架，训练数据规模、来源、标签组织和具体训练流程同时不同。主比较反映的是两套现成系统之间的表现差异，无法把 2.40 个百分点分配给数据扩充、标签统一或形状筛查中的某一步。117 个共有结构中，有 71 个在 CADS 上的平均 Dice 较高，44 个达到逐结构配对检验的名义阈值，分析未做多重比较校正。公开合并测试的平均值也不能代表某个具体结构。参考体积阈值用于减少视野不足的干扰，平均 HD95 同时受到边界误差和完全漏分计罚的影响。严重变形、术后改变或视野截断会让轮廓偏离常见形态。形状筛查可能剔除这类有价值的训练样本，局部扫描与异常结构宜单独评估。</p>
+<p>苏黎世队列有 2,864 个 CT 扫描，评价覆盖 38 个具有临床参考标注的结构，其中 28 个是两模型共有结构。诊疗场景集中在放疗，由一名未设盲的放射肿瘤科医生对每种结构抽查三例接近中位 Dice 的病例。复杂病例的低分尾部、骨科普通门诊的适用性，以及分割结果能否改善诊疗判断，都没有从这部分得到验证。</p>
+<h2 id="对骨关节影像研究的启发">对骨关节影像研究的启发</h2>
+<p>做膝骨关节炎 MRI 分割时，可以借鉴 CADS 的标注和评价流程。先把股骨、胫骨软骨分区，以及半月板前角、体部和后角的边界写成标注手册，明确严重磨损、术后改变和序列差异怎样处理。分割样本按患者和中心拆分后，再在训练集使用自动补标，并保留来源与审核状态。测试集由独立读片者标注或裁决，按病变严重程度、扫描序列和中心分别报告表现。若任务目的是比较软骨厚度，还应直接比较厚度测量误差及其一致性。这样才能判断分割模型带来的改进是否对后续研究有用。</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/43098994/">PubMed 题录</a> · <a href="https://www.nature.com/articles/s41467-026-78732-1">出版社正式全文与补充材料</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13812098/">PMC 开放全文</a></p>
+
+    </div>
+</article>
+    </main>
+    <script>
+        (() => {
+            const button = document.getElementById("team-theme-toggle");
+            const root = document.documentElement;
+            button.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+            button.hidden = false;
+            button.addEventListener("click", () => {
+                const dark = root.dataset.theme !== "dark";
+                root.dataset.theme = dark ? "dark" : "light";
+                button.setAttribute("aria-pressed", String(dark));
+                try { localStorage.setItem("pref-theme", root.dataset.theme); } catch {}
+            });
+        })();
+    </script>
+</body>
+</html>
