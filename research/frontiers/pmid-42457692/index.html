@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>脑机接口训练中，触觉提示与解码器怎样一起调整 | 骨关节力学感知与康复研究团队</title>
+<meta name="keywords" content="">
+<meta name="description" content="一项健康受试者脑机接口实验把触觉提示、策略反馈和解码更新放进同一训练过程。精读三组对照、在线准确率、随访与作者更正。">
+<meta name="author" content="">
+<link rel="canonical" href="../../../research/frontiers/pmid-42457692/">
+<link href="../../../assets/css/stylesheet.7158539aa19beaa39b73bb93b1efa0982b625d593f1291fe08b00514ca24c87f.css" rel="preload stylesheet" as="style">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh" href="../../../research/frontiers/pmid-42457692/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+    <link type="image/png" rel="icon" sizes="96x96" href="../../../assets/brand/team-symbol.png">
+    <link rel="stylesheet" href="../../../css/frontier-figure.min.ec197dda9fdd94b182917c89800b2c3bd1a211e37d513824dc8ae85ed5688680.css">
+    <script>
+        try {
+            if (localStorage.getItem("pref-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch {}
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+    <div class="site-shell header-layout">
+        <a class="site-brand" href="../../../index.html" aria-label="BJM-R Lab 首页">
+            <img class="site-brand-symbol" src="../../../assets/brand/team-symbol.png" alt="" width="96" height="96">
+            <span>BJM-R Lab</span>
+        </a>
+        <nav class="primary-nav" aria-label="主导航">
+            <ul>
+                <li><a href="../../../about/index.html">团队简介</a></li>
+                <li><a href="../../../research/index.html" class="is-ancestor">研究</a></li>
+                <li><a href="../../../teaching/index.html">课程</a></li>
+                <li><a href="../../../contact/index.html">联系</a></li>
+            </ul>
+        </nav>
+        <button class="theme-button" type="button" id="team-theme-toggle" aria-label="深色模式" aria-pressed="false" hidden>深色</button>
+    </div>
+</header>
+
+    <main id="main-content" class="site-shell site-main" tabindex="-1">
+
+<nav class="page-trail" aria-label="面包屑">
+    <ol>
+        <li><a href="../../../index.html">首页</a></li>
+        <li><a href="../../../research/index.html">研究</a></li>
+        <li><a href="../../../research/frontiers/index.html">学术前沿</a></li>
+    </ol>
+</nav>
+
+<article class="frontier-article" aria-labelledby="story-title">
+    <header class="frontier-article-head">
+        <a class="frontier-category" href="../../../research/frontiers/ai-methods/index.html">AI方法学进展</a>
+        <h1 id="story-title">脑机接口训练中，触觉提示与解码器怎样一起调整</h1>
+        <p class="frontier-intro">一项健康受试者脑机接口实验把触觉提示、策略反馈和解码更新放进同一训练过程。精读三组对照、在线准确率、随访与作者更正。</p>
+        <p class="frontier-stamp">
+            <span>精读发布 <time datetime="2026-12-02">2026-12-02</time></span>
+            <span>AI模型开发与验证</span>
+                    <span>回顾</span>
+        </p>
+    </header>
+    <section class="frontier-source" aria-labelledby="frontier-source-title">
+        <h2 id="frontier-source-title">原文信息</h2>
+        <p class="frontier-paper-title" lang="en">Sensory-guided human-machine joint learning accelerates the acquisition of motor imagery brain computer interface control</p>
+        <p>Wang H, Zhang Y, Karrenbach M, et al. · <cite>Nature Communications</cite> · 2026-07-15 · 6177</p>
+        <ul>
+            <li><a href="https://doi.org/10.1038/s41467-026-75435-5">DOI 10.1038/s41467-026-75435-5</a></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/42457692/">PubMed 42457692</a></li>
+            <li><a href="https://www.nature.com/articles/s41467-026-75435-5">阅读原文</a></li>
+        </ul>
+    </section>
+    <div class="frontier-prose">
+        <h2 id="为什么值得读">为什么值得读</h2>
+<p>运动想象脑机接口用头皮脑电判断使用者在想象哪一种动作，再将判别结果转成光标等设备的控制信号。初次使用时，准确率不高有两种常见原因。一是使用者还找不到能反复产生稳定脑电模式的想象策略，二是解码器的训练样本还不足以识别这个人的模式。Wang 等把两处变化放进同一训练流程。上一试次的表现决定下一次是否提示使用者调整策略及提供触觉线索，解码器也根据试次信号的可靠性调整学习权重。对康复工程研究，这项工作的价值在于把提示规则、模型更新和测试阶段写成可以分别检验的设计。</p>
+<h2 id="研究设计与对照">研究设计与对照</h2>
+<p>研究将 31 名没有脑机接口使用经验的健康成人随机分到协同学习组（15 人）、触觉对照组（8 人）和 BCI2000 对照组（8 人）。三组先完成一次共同的 BCI2000 左右方向基线测量，均完成前四次训练。最后两次二维控制训练有 21 人参加。任务从想象左手或右手动作控制光标，逐步扩展到二维控制。</p>
+<p>协同学习组将同方向试次成对呈现。第一试次表现达到预设标准时，下一次提示复用想象策略。低于标准时，下一次提示换策略，并按规则给出与任务方向对应的腕部振动。算法也在训练轮次之间更新 EEGNet 解码器，对较可靠的试次赋予更大训练权重。触觉对照组同样使用成对试次和可更新的 EEGNet，每个训练试次均提供对应方向的振动，无复用或换策略指令，也没有协同学习的样本加权。BCI2000 对照组在主要训练阶段使用固定的自回归解码器，无触觉或策略提示。另招募的 8 人完成独立 EEGNet 对照实验，采用可更新的解码器和随机非配对试次，无触觉、策略指令或样本重加权，属于主随机分组之外的补充证据。</p>
+<h2 id="关键结果与证据强度">关键结果与证据强度</h2>
+<p><strong>主要训练阶段，整套协同流程的准确率增幅更大。</strong> 原文图 2a、b 将第二次左右任务训练的在线准确率减去同一参与者首次基线准确率。协同学习组平均提高 <strong>19.0 个百分点</strong>，触觉对照组 <strong>6.3 个百分点</strong>，BCI2000 对照组 <strong>3.0 个百分点</strong>。按论文公开个体数据复算，协同学习组分别比两个对照多提高约 12.6 和 16.0 个百分点。这里的在线准确率是脑电滑动时间窗分类正确的比例。一次试次贡献多个时间窗，前述三组人数才是该比较的独立参与者数量。主要实验比较表明整套流程能更快达到较好的光标控制表现，若要区分参与者的策略学习和解码器的适应，可另设固定模型的无提示测试。</p>
+<figure class="frontier-figure">
+    <a class="frontier-figure-image" href="../../../research/frontiers/pmid-42457692/figure-2.png" aria-label="查看原尺寸：原文图2。a 和 b 比较三组左右运动想象的在线准确率增幅，c 显示各次训练内部的变化，d 至 f 展示协同学习和触觉对照的解码损失。">
+        <img src="../../../research/frontiers/pmid-42457692/figure-2.png" alt="原文图2。a 和 b 比较三组左右运动想象的在线准确率增幅，c 显示各次训练内部的变化，d 至 f 展示协同学习和触觉对照的解码损失。" width="2000" height="1353" loading="lazy" decoding="async">
+        <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
+    </a>
+    <figcaption class="frontier-figure-caption">
+        <p>原文图 2。a、b 比较第二次左右任务训练相对共同基线的在线准确率变化，协同学习 15 人、触觉对照 8 人、BCI2000 对照 8 人。c 比较各次训练开始与结束的表现，d–f 比较两个 EEGNet 训练组的解码损失。第 5、6 次训练共有 21 人参加。</p>
+        <p class="frontier-figure-credit">
+            Wang H, Zhang Y, Karrenbach M, et al. Nature Communications 17, 6177 (2026)，图 2。© The Author(s) 2026，出版社原图完整转载。 · <a href="https://www.nature.com/articles/s41467-026-75435-5#Fig2">图表来源</a> · <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>
+        </p>
+    </figcaption>
+</figure>
+<p><strong>距此前训练超过两个月的无提示复测中，仍观察到实验任务优势。</strong> 图 4e、f 的复测包含 16 人，三组分别为 6、5、5 人。复测未提供触觉或策略提示。协同学习组在左右和二维任务中的在线准确率高于两组对照。复测时三组均使用重新初始化的 EEGNet，并用当次数据训练，因此这个结果支持部分参与者在新一次校准后仍能较好地操作系统。它没有直接回答沿用原解码器能维持多久、未回访人员表现如何。</p>
+<h2 id="局限与替代解释">局限与替代解释</h2>
+<p>协同训练同时改变了提示时机、提示内容和样本权重。固定振动对照说明方案差异值得继续检验，现有比较无法估计其中任一要素的独立贡献。另设 EEGNet 对照有助于判断解码架构的影响，但这个补充组不属于主实验随机分组，训练试次顺序也不同。样本来自健康年轻成人，主要训练和随访任务均为屏幕光标控制，不能据此估计患者上肢动作、日常活动或康复结局的变化。</p>
+<p>论文在 2026 年 11 月 30 日发布作者更正，涉及图 3 的组内异常值筛查、缺失值处理、统计检验与绘图。更正后的投影长度与余弦相似度比较仍达到论文采用的显著性阈值，分别为 <em>p</em> = 0.0017 和 0.040。检验按相邻轮次转换比较，同一参加者贡献的多次转换可能相关，论文未在该检验中建模这类相关性。可将结果用于提出人机协同学习机制的假设，效应大小对筛查规则敏感。这次更正未涉及图 2、图 4 的控制表现结果。<a href="https://www.nature.com/articles/s41467-026-80010-z">作者更正</a></p>
+<h2 id="对康复研究的启发">对康复研究的启发</h2>
+<p>如果要在上肢康复中验证这种设计，可先将解码架构、训练时长和提示总量保持一致，只随机改变提示是否随表现调整。预先区分设备学习和患者学习，在训练后安排冻结解码器、撤除提示的测试，同时记录完成给定任务所需的时间和失败次数。患者端独立评价主动控制和日常任务，随访记录感觉障碍、疲劳、脑电质量与失访原因。这样可以核对设备操作改善能否在换任务或停提示后保留，以及它与功能变化是否同步。</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/42457692/">PubMed 题录</a> · <a href="https://www.nature.com/articles/s41467-026-75435-5">出版社正式全文、图表与补充资料</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13373212/">PMC 正式全文</a></p>
+
+    </div>
+</article>
+    </main>
+    <script>
+        (() => {
+            const button = document.getElementById("team-theme-toggle");
+            const root = document.documentElement;
+            button.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+            button.hidden = false;
+            button.addEventListener("click", () => {
+                const dark = root.dataset.theme !== "dark";
+                root.dataset.theme = dark ? "dark" : "light";
+                button.setAttribute("aria-pressed", String(dark));
+                try { localStorage.setItem("pref-theme", root.dataset.theme); } catch {}
+            });
+        })();
+    </script>
+</body>
+</html>
