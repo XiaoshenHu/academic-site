@@ -78,6 +78,7 @@
         <p class="frontier-paper-title" lang="en">Sensory-guided human-machine joint learning accelerates the acquisition of motor imagery brain computer interface control</p>
         <p>Wang H, Zhang Y, Karrenbach M, et al. · <cite>Nature Communications</cite> · 2026-07-15 · 6177</p>
         <ul>
+            <li><a href="#research-figure-1">查看研究配图</a></li>
             <li><a href="https://doi.org/10.1038/s41467-026-75435-5">DOI 10.1038/s41467-026-75435-5</a></li>
             <li><a href="https://pubmed.ncbi.nlm.nih.gov/42457692/">PubMed 42457692</a></li>
             <li><a href="https://www.nature.com/articles/s41467-026-75435-5">阅读原文</a></li>
@@ -91,7 +92,7 @@
 <p>协同学习组将同方向试次成对呈现。第一试次表现达到预设标准时，下一次提示复用想象策略。低于标准时，下一次提示换策略，并按规则给出与任务方向对应的腕部振动。算法也在训练轮次之间更新 EEGNet 解码器，对较可靠的试次赋予更大训练权重。触觉对照组同样使用成对试次和可更新的 EEGNet，每个训练试次均提供对应方向的振动，无复用或换策略指令，也没有协同学习的样本加权。BCI2000 对照组在主要训练阶段使用固定的自回归解码器，无触觉或策略提示。另招募的 8 人完成独立 EEGNet 对照实验，采用可更新的解码器和随机非配对试次，无触觉、策略指令或样本重加权，属于主随机分组之外的补充证据。</p>
 <h2 id="关键结果与证据强度">关键结果与证据强度</h2>
 <p><strong>主要训练阶段，整套协同流程的准确率增幅更大。</strong> 原文图 2a、b 将第二次左右任务训练的在线准确率减去同一参与者首次基线准确率。协同学习组平均提高 <strong>19.0 个百分点</strong>，触觉对照组 <strong>6.3 个百分点</strong>，BCI2000 对照组 <strong>3.0 个百分点</strong>。按论文公开个体数据复算，协同学习组分别比两个对照多提高约 12.6 和 16.0 个百分点。这里的在线准确率是脑电滑动时间窗分类正确的比例。一次试次贡献多个时间窗，前述三组人数才是该比较的独立参与者数量。主要实验比较表明整套流程能更快达到较好的光标控制表现，若要区分参与者的策略学习和解码器的适应，可另设固定模型的无提示测试。</p>
-<figure class="frontier-figure">
+<figure class="frontier-figure" id="research-figure-1" tabindex="-1">
     <a class="frontier-figure-image" href="../../../research/frontiers/pmid-42457692/figure-2.png" aria-label="查看原尺寸：原文图2。a 和 b 比较三组左右运动想象的在线准确率增幅，c 显示各次训练内部的变化，d 至 f 展示协同学习和触觉对照的解码损失。">
         <img src="../../../research/frontiers/pmid-42457692/figure-2.png" alt="原文图2。a 和 b 比较三组左右运动想象的在线准确率增幅，c 显示各次训练内部的变化，d 至 f 展示协同学习和触觉对照的解码损失。" width="2000" height="1353" loading="lazy" decoding="async">
         <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>

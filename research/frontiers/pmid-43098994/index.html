@@ -78,6 +78,7 @@
         <p class="frontier-paper-title" lang="en">CADS: a comprehensive anatomical dataset and segmentation for whole-body anatomy in computed tomography</p>
         <p>Xu M, Navarro F, Fritsak M, et al. · <cite>Nature Communications</cite> · 2026-10-28 · 12043</p>
         <ul>
+            <li><a href="#research-figure-1">查看研究配图</a></li>
             <li><a href="https://doi.org/10.1038/s41467-026-78732-1">DOI 10.1038/s41467-026-78732-1</a></li>
             <li><a href="https://pubmed.ncbi.nlm.nih.gov/43098994/">PubMed 43098994</a></li>
             <li><a href="https://www.nature.com/articles/s41467-026-78732-1">阅读原文</a></li>
@@ -91,7 +92,7 @@
 <p>模型分别处理头部至膝部范围内的不同区域，以 TotalSegmentator v2.4.0 为主要对照。评价数据包括 18 个公开数据集的测试部分和苏黎世大学医院独立放疗队列。开发与测试按扫描划分。主要公开测试集是从开发阶段所涉数据来源中留出的独立扫描，次要测试集只有部分结构的参考标注。比较时只纳入解剖定义一致、具有参考标注的样本。Dice 衡量预测与参考标注的重叠程度，越高表示重叠越好。HD95 是第 95 百分位 Hausdorff 距离，单位为毫米，越低表示两个分割表面在这项指标上越接近。按补充说明 5.1，参考分割体积超过该结构参考中位体积的 10% 且预测为空时，Dice 记为 0，HD95 按图像对角线长度计罚。参考体积不超过阈值的病例与结构组合予以排除。</p>
 <h2 id="关键结果与证据强度">关键结果与证据强度</h2>
 <p>排除面部后，两个模型在公开测试合并数据中共有 117 个可比较结构。以结构为单位等权汇总，CADS 的平均 Dice 为 <strong>90.52%</strong>（95% CI 88.12%–92.41%），TotalSegmentator 为 <strong>88.12%</strong>（95% CI 85.18%–90.48%），相差 <strong>2.40 个百分点</strong>。同一口径下，平均 HD95 分别为 <strong>4.36 mm</strong> 和 <strong>7.38 mm</strong>。分数据集看，CADS 在 18 个公开测试集中的 15 个获得更高的平均 Dice，在 16 个获得更低的平均 HD95。图 4b 也显示差异随数据集改变。在胸部 CT 的 EMPIRE10 数据集中，CADS 的平均 Dice 反而低约 6.49 个百分点。上述置信区间分别对应两个模型的平均 Dice，论文在此处未给出两模型总体差值的置信区间。</p>
-<figure class="frontier-figure">
+<figure class="frontier-figure" id="research-figure-1" tabindex="-1">
     <a class="frontier-figure-image" href="../../../research/frontiers/pmid-43098994/figure-4.webp" aria-label="查看原尺寸：原论文图4。a 比较全体公开测试及其子集的 Dice 和 HD95，b 展示18个公开测试数据集的分项结果，c 比较苏黎世大学医院队列的结构级 Dice。">
         <img src="../../../research/frontiers/pmid-43098994/figure-4.webp" alt="原论文图4。a 比较全体公开测试及其子集的 Dice 和 HD95，b 展示18个公开测试数据集的分项结果，c 比较苏黎世大学医院队列的结构级 Dice。" width="1600" height="1107" loading="lazy" decoding="async">
         <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>

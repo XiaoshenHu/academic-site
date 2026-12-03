@@ -78,6 +78,7 @@
         <p class="frontier-paper-title" lang="en">GaitDynamics: a generative foundation model for analyzing human walking and running</p>
         <p>Tan T, Van Wouwe T, Werling KF, et al. · <cite>Nature Biomedical Engineering</cite> · 2026-01-05 · 1659–1671</p>
         <ul>
+            <li><a href="#research-figure-1">查看研究配图</a></li>
             <li><a href="https://doi.org/10.1038/s41551-025-01565-8">DOI 10.1038/s41551-025-01565-8</a></li>
             <li><a href="https://pubmed.ncbi.nlm.nih.gov/41491893/">PubMed 41491893</a></li>
             <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12928157/">阅读原文</a></li>
@@ -93,7 +94,7 @@
 <p><strong>地面反作用力的误差。</strong> 输入完整的全身运动学时，垂直、前后、内外侧三个方向整条力曲线的平均绝对误差分别为体重的 3.2%、1.2% 和 0.7%，垂直力峰值误差为体重的 3.7%。垂直和内外侧力曲线的误差较两种网络基线有统计学差异，前后向曲线总体比较的 P 值为 0.26。作者基于各研究内所有合格步态周期计算误差，再对 14 项研究等权汇总。一项骨关节炎测试数据集的垂直曲线误差为体重的 3.8%。一名卒中后参与者的相应误差为 10.1%，提示训练资料未充分覆盖的步态可能出现偏差。单例结果不足以估计卒中群体的误差（图 3、补充表 1）。<a href="https://www.nature.com/articles/s41551-025-01565-8#Fig3">期刊正式版图 3</a> · <a href="https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41551-025-01565-8/MediaObjects/41551_2025_1565_MOESM1_ESM.pdf">补充材料</a></p>
 <p><strong>缺失哪一处运动学很重要。</strong> 对垂直力峰值，模拟遮蔽双髋运动学后，平均绝对误差较完整输入约增加体重的 2.2%。遮蔽双膝时，按论文报告精度，增量接近零。同样遮蔽双膝时，补全的右、左膝角度平均绝对误差分别为 4.8° 和 5.0°。因此，即使力峰值误差接近完整输入，也需要分别核对生成的关节角和受力曲线。原文在已采集且质控合格的运动学上遮蔽整组变量。这种比较衡量了理想输入缺失时的表现，真实摄像或惯性传感器还可能产生时移和系统性误差（图 4、补充表 3）。</p>
 <p><strong>躯干侧摆与膝内收力矩。</strong> 来自留出研究的 10 名参与者都做了常态步行和增大同侧躯干侧摆的步行。作者以常态步行为起点合成更大侧摆，用生成的运动学和地面反作用力计算左膝外部内收力矩。峰值从各条件的组平均力矩曲线提取。与常态相比，实测第一峰下降 1.3%（以体重与身高乘积归一化），三个合成侧摆条件下降 0.5%–1.1%。实测第二峰下降 0.8%，合成条件下降 0.9%–1.0%。模型复现了下降方向，两个峰的下降幅度分别偏小和偏大。归一化后报告的是绝对差值，不能把数值解读成相对于基线峰值的百分比下降（图 5、图 6）。<a href="https://www.nature.com/articles/s41551-025-01565-8#Fig6">期刊正式版图 6</a></p>
-<figure class="frontier-figure">
+<figure class="frontier-figure" id="research-figure-1" tabindex="-1">
     <a class="frontier-figure-image" href="../../../research/frontiers/pmid-41491893/gaitdynamics-preprint-figure-3.webp" aria-label="查看原尺寸：左图为支撑期躯干侧摆角，右图为左膝外部内收力矩。蓝色虚线表示三个模型条件，灰色与棕色实线分别为正常步行和大侧摆实测。">
         <img src="../../../research/frontiers/pmid-41491893/gaitdynamics-preprint-figure-3.webp" alt="左图为支撑期躯干侧摆角，右图为左膝外部内收力矩。蓝色虚线表示三个模型条件，灰色与棕色实线分别为正常步行和大侧摆实测。" width="2716" height="1247" loading="lazy" decoding="async">
         <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
