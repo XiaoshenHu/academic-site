@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>术中生命体征的 AI 预测，怎样验证能否跨医院使用 | 骨关节力学感知与康复研究团队</title>
+<meta name="keywords" content="">
+<meta name="description" content="ORacle 用两家医院的术中记录检验生理轨迹预测，并与医生做同信息比较。精读外部验证、预测误差及这些方法如何用于骨科围术期研究。">
+<meta name="author" content="">
+<link rel="canonical" href="../../../research/frontiers/pmid-43126993/">
+<link href="../../../assets/css/stylesheet.7158539aa19beaa39b73bb93b1efa0982b625d593f1291fe08b00514ca24c87f.css" rel="preload stylesheet" as="style">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh" href="../../../research/frontiers/pmid-43126993/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+    <link type="image/png" rel="icon" sizes="96x96" href="../../../assets/brand/team-symbol.png">
+    <link rel="stylesheet" href="../../../css/frontier-figure.min.ec197dda9fdd94b182917c89800b2c3bd1a211e37d513824dc8ae85ed5688680.css">
+    <script>
+        try {
+            if (localStorage.getItem("pref-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch {}
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+    <div class="site-shell header-layout">
+        <a class="site-brand" href="../../../index.html" aria-label="BJM-R Lab 首页">
+            <img class="site-brand-symbol" src="../../../assets/brand/team-symbol.png" alt="" width="96" height="96">
+            <span>BJM-R Lab</span>
+        </a>
+        <nav class="primary-nav" aria-label="主导航">
+            <ul>
+                <li><a href="../../../about/index.html">团队简介</a></li>
+                <li><a href="../../../research/index.html" class="is-ancestor">研究</a></li>
+                <li><a href="../../../teaching/index.html">课程</a></li>
+                <li><a href="../../../contact/index.html">联系</a></li>
+            </ul>
+        </nav>
+        <button class="theme-button" type="button" id="team-theme-toggle" aria-label="深色模式" aria-pressed="false" hidden>深色</button>
+    </div>
+</header>
+
+    <main id="main-content" class="site-shell site-main" tabindex="-1">
+
+<nav class="page-trail" aria-label="面包屑">
+    <ol>
+        <li><a href="../../../index.html">首页</a></li>
+        <li><a href="../../../research/index.html">研究</a></li>
+        <li><a href="../../../research/frontiers/index.html">学术前沿</a></li>
+    </ol>
+</nav>
+
+<article class="frontier-article" aria-labelledby="story-title">
+    <header class="frontier-article-head">
+        <a class="frontier-category" href="../../../research/frontiers/ai-methods/index.html">AI方法学进展</a>
+        <h1 id="story-title">术中生命体征的 AI 预测，怎样验证能否跨医院使用</h1>
+        <p class="frontier-intro">ORacle 用两家医院的术中记录检验生理轨迹预测，并与医生做同信息比较。精读外部验证、预测误差及这些方法如何用于骨科围术期研究。</p>
+        <p class="frontier-stamp">
+            <span>精读发布 <time datetime="2026-12-04">2026-12-04</time></span>
+            <span>AI模型开发与验证</span>
+
+        </p>
+    </header>
+    <section class="frontier-source" aria-labelledby="frontier-source-title">
+        <h2 id="frontier-source-title">原文信息</h2>
+        <p class="frontier-paper-title" lang="en">A foundation model for proactive, personalized and counterfactual-guided intraoperative care</p>
+        <p>Ghanem M, Deverett B, Chung P, et al. · <cite>Nature Biomedical Engineering</cite> · 2026-12-02</p>
+        <ul>
+            <li><a href="#research-figure-1">查看研究配图</a></li>
+            <li><a href="https://doi.org/10.1038/s41551-026-01847-9">DOI 10.1038/s41551-026-01847-9</a></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/43126993/">PubMed 43126993</a></li>
+            <li><a href="https://www.nature.com/articles/s41551-026-01847-9">阅读原文</a></li>
+        </ul>
+    </section>
+    <div class="frontier-prose">
+        <h2 id="为什么值得读">为什么值得读</h2>
+<p>术中监护设备持续记录血压、心率和血氧。模型可以利用既有轨迹做短时预测，但医院间的测量方式、病例构成和用药记录都会影响表现。Ghanem 等开发的 ORacle 用一分钟粒度的数据预测接下来十五分钟的生命体征，并把另一家医院完整留作外部验证。这项研究对骨关节团队的价值在于展示了怎样设计时序预测的对照，以及如何把模型能预测生理变化、能否协助临床判断和能否改善结局分开评价。</p>
+<h2 id="研究设计与对照">研究设计与对照</h2>
+<p>研究回顾性纳入斯坦福的 <strong>168,789 台次手术</strong>，其中骨科 28,623 台次。ORacle 分别编码生命体征、用药和麻醉气体等记录，再将这些时间信息与人口学变量结合，逐分钟预测包括平均动脉压在内的六项指标。作者按时间做三折交叉验证，各模型使用相同的时间划分和留出病例。基线包括沿用最近一次测量、使用近期五次读数平均值，也包括 XGBoost 等机器学习方法。这些基线分别检验了复杂模型相对于「当前状态延续」和常规预测方法增加了多少信息。</p>
+<p>外部验证使用加州大学欧文分校的 MOVER 数据。补充表 S4 列出的外部分析队列为 <strong>50,538 台次手术</strong>，其中骨科 8,212 台次。MOVER 原始数据库规模更大，不能直接作为本研究的验证分母。欧文分校的资料没有参与模型设计或训练。研究另安排执业麻醉科医生和模型使用相同的短段病例信息预测血压，以评价在信息受限时两者的表现。<a href="https://www.nature.com/articles/s41551-026-01847-9">原文与补充表 S4</a></p>
+<h2 id="关键结果与证据强度">关键结果与证据强度</h2>
+<p><strong>较远预测时点的优势和跨院一致性是两项不同的证据。</strong> 按图 2c 的源数据，在斯坦福用药事件后的第 15 分钟，平均动脉压预测值与实测值的 Pearson 相关系数为 <strong>0.523</strong>，XGBoost 为 <strong>0.482</strong>，延续最近一次读数和近期五次均值的基线分别为 <strong>0.360</strong> 和 <strong>0.373</strong>。这些是平均动脉压的单项结果。图 2g 将斯坦福测试和欧文分校验证的表现进行比较，每个点是一类用药条件与一项生理指标的汇总表现，并包含各指标的总体结果。60 个汇总点的跨院相关系数为 <strong>0.934</strong>。这说明两院中较易和较难预测的组合大体一致。要判断模型能否在外院准确定量预测某个患者，还要看该指标的绝对误差、对异常值的识别和不同病例中的表现。<a href="https://www.nature.com/articles/s41551-026-01847-9#Fig2">原文图 2</a></p>
+<figure class="frontier-figure" id="research-figure-1" tabindex="-1">
+    <a class="frontier-figure-image" href="../../../research/frontiers/pmid-43126993/figure-2.webp" aria-label="查看原尺寸：原文图2，显示时序模型与基线架构、各生命体征的预测相关、用药后的实测与预测轨迹，以及两家医院60个汇总点的相关。">
+        <img src="../../../research/frontiers/pmid-43126993/figure-2.webp" alt="原文图2，显示时序模型与基线架构、各生命体征的预测相关、用药后的实测与预测轨迹，以及两家医院60个汇总点的相关。" width="2160" height="2569" loading="lazy" decoding="async">
+        <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
+    </a>
+    <figcaption class="frontier-figure-caption">
+        <p>原文图 2。a、b 为模型与 XGBoost 基线结构，c–f 比较不同时点及用药条件下的预测表现。g 的 60 个点是两院对应的用药条件和生理指标汇总，跨院相关系数为 0.934。外部队列包括 50,538 台次手术。</p>
+        <p class="frontier-figure-credit">
+            Ghanem M, Deverett B, Chung P, et al. Nature Biomedical Engineering (2026)，图 2。© The Author(s) 2026，完整转载，仅无损转码为 WebP。 · <a href="https://www.nature.com/articles/s41551-026-01847-9#Fig2">图表来源</a> · <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>
+        </p>
+    </figcaption>
+</figure>
+<p><strong>限定信息的人机对照中，模型的平均动脉压预测误差较小。</strong> 25 名麻醉科医生参加网络测试。图 3b 汇总 192 个来自单次用药的病例场景，人机均利用同一段五分钟的背景信息，预测之后十五分钟的平均动脉压。以实测平均动脉压归一化后的平均绝对误差，模型为 <strong>13.3%</strong>，医生为 <strong>18.3%</strong>。以场景为单位的配对误差差的中位数为 <strong>3.6 个百分点</strong>（95% CI 2.8–4.9）。这个差值来自逐场景配对，和两个平均误差直接相减的结果不同。测试有意限制双方可用的信息，回答的是给定同一短段记录时谁的预测误差较小。临床完整病史、当下查体和后续处理带来的价值，需要在临床流程中另行评估。<a href="https://www.nature.com/articles/s41551-026-01847-9#Fig3">原文图 3</a></p>
+<h2 id="局限与替代解释">局限与替代解释</h2>
+<p>原文按手术记录报告拆分，未交代同一患者的多次手术是否始终放在同一折。术中监测存在缺测，作者在没有较早记录时会用该手术内最早记录回填。补充表 S28 显示，XGBoost 改用仅向前填补后，跨六项指标、十五个预测时点和三折汇总的相关系数由 0.743 变为 0.741，均方根误差汇总值由 9.17 变为 9.18。该汇总涵盖不同物理单位的指标。ORacle 在只用当前时点之前可用数据的真实流程中，仍需要单独验证。论文包含多类骨科手术，尚无专门验证关节置换患者术后活动或康复功能结局的结果。文中的模拟也只比较不同假定情境下的预测风险。模型重新分配风险等级，不能说明实际并发症发生率会下降。<a href="https://www.nature.com/articles/s41551-026-01847-9">研究方法与讨论</a></p>
+<h2 id="对骨关节与康复研究的启发">对骨关节与康复研究的启发</h2>
+<p>若想在关节置换后预测患者近期活动受限，先明确模型输入的截止时点与预测目的是首次下床困难、短距离步行下降，还是其他可重复测量的结局。对照可从上一日功能水平、术前基线和常规临床变量开始，并按患者拆分重复评定。外部验证应整体留出新医院或新一批患者，同时报告误差、漏报、误报及缺测。在模型进入流程后，再比较是否减少漏识别、是否改变康复评估或训练安排，以及患者功能是否随之改善。这样的评价顺序能区分预测性能与实际临床价值。</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/43126993/">PubMed 题录</a> · <a href="https://www.nature.com/articles/s41551-026-01847-9">出版社正式全文与图表源数据</a></p>
+
+    </div>
+</article>
+    </main>
+    <script>
+        (() => {
+            const button = document.getElementById("team-theme-toggle");
+            const root = document.documentElement;
+            button.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+            button.hidden = false;
+            button.addEventListener("click", () => {
+                const dark = root.dataset.theme !== "dark";
+                root.dataset.theme = dark ? "dark" : "light";
+                button.setAttribute("aria-pressed", String(dark));
+                try { localStorage.setItem("pref-theme", root.dataset.theme); } catch {}
+            });
+        })();
+    </script>
+</body>
+</html>
