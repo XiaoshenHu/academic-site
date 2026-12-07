@@ -23,6 +23,7 @@
     </style>
 </noscript>
     <link type="image/png" rel="icon" sizes="96x96" href="../../assets/brand/team-symbol.png">
+    <link rel="stylesheet" href="../../css/course-profile.min.css">
     <script>
         try {
             if (localStorage.getItem("pref-theme") === "dark") {
@@ -63,18 +64,40 @@
     </ol>
 </nav>
 
-<article class="interior-page" aria-labelledby="interior-title">
-    <header class="interior-heading">
-        <h1 id="interior-title">中医临床康复学</h1>
-    </header>
-    <ul class="team-section-links">
-        <li><a href="https://bjmr-lab-portal.pages.dev/courses/tcm-clinical-rehabilitation/?tab=materials">课件与讲义</a></li>
-        <li><a href="https://bjmr-lab-portal.pages.dev/courses/tcm-clinical-rehabilitation/?tab=assignments">文件作业</a></li>
-        <li><a href="https://bjmr-lab-portal.pages.dev/courses/tcm-clinical-rehabilitation/?tab=quizzes">在线测试</a></li>
-        <li><a href="https://bjmr-lab-portal.pages.dev/courses/tcm-clinical-rehabilitation/?tab=surveys">课程问卷</a></li>
-    </ul>
+<article class="course-profile" data-course-profile="tcm-clinical-rehabilitation" aria-labelledby="course-title">
+    <div class="course-profile__hero">
+        <header class="course-profile__intro">
+            <h1 id="course-title">中医临床康复学</h1>
+            <p class="course-profile__summary" data-profile-summary>学习中医康复的基本理论与临床思路，理解辨证思维与功能评定如何共同服务于康复目标。</p>
+            <div class="course-profile__details" data-profile-details>结合常见功能障碍，了解针灸、推拿和传统功法等方法的适用情境与操作安全。
+            </div>
+            <dl class="course-profile__textbook" data-profile-textbook-section hidden>
+                <dt>课程教材</dt>
+                <dd>
+                    <span data-profile-textbook></span>
+                    <span data-profile-edition></span>
+                </dd>
+            </dl>
+        </header>
+        <figure class="course-profile__figure" data-profile-figure>
+            <img data-profile-image src="../../assets/courses/tcm-clinical-rehabilitation.webp" alt="博物馆展出的中医传统针具样品" decoding="async">
+            <figcaption data-profile-credit>传统中医针具 · <a href="https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E8%8F%AF%E9%86%AB%E9%8D%BC%E6%A8%A3%E8%AD%9C.jpg">丘崈 / Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>
+            </figcaption>
+        </figure>
+    </div>
+    <nav class="course-profile__navigation" aria-labelledby="course-entries-title">
+        <h2 id="course-entries-title">课程入口</h2>
+        <ul class="course-profile__links">
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/tcm-clinical-rehabilitation/?tab=materials">课件与讲义<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/tcm-clinical-rehabilitation/?tab=assignments">文件作业<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/tcm-clinical-rehabilitation/?tab=quizzes">在线测试<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/tcm-clinical-rehabilitation/?tab=surveys">课程问卷<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/tcm-clinical-rehabilitation/?tab=messages">课程消息<span aria-hidden="true">↗</span></a></li>
+        </ul>
+    </nav>
 </article>
     </main>
+    <script defer src="https://bjmr-lab-portal.pages.dev/assets/course-profile.js"></script>
     <script>
         (() => {
             const button = document.getElementById("team-theme-toggle");

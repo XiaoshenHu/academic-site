@@ -23,6 +23,7 @@
     </style>
 </noscript>
     <link type="image/png" rel="icon" sizes="96x96" href="../../assets/brand/team-symbol.png">
+    <link rel="stylesheet" href="../../css/course-profile.min.css">
     <script>
         try {
             if (localStorage.getItem("pref-theme") === "dark") {
@@ -63,18 +64,40 @@
     </ol>
 </nav>
 
-<article class="interior-page" aria-labelledby="interior-title">
-    <header class="interior-heading">
-        <h1 id="interior-title">其他</h1>
-    </header>
-    <ul class="team-section-links">
-        <li><a href="https://bjmr-lab-portal.pages.dev/courses/other/?tab=materials">课件与讲义</a></li>
-        <li><a href="https://bjmr-lab-portal.pages.dev/courses/other/?tab=assignments">文件作业</a></li>
-        <li><a href="https://bjmr-lab-portal.pages.dev/courses/other/?tab=quizzes">在线测试</a></li>
-        <li><a href="https://bjmr-lab-portal.pages.dev/courses/other/?tab=surveys">课程问卷</a></li>
-    </ul>
+<article class="course-profile" data-course-profile="other" aria-labelledby="course-title">
+    <div class="course-profile__hero">
+        <header class="course-profile__intro">
+            <h1 id="course-title">其他</h1>
+            <p class="course-profile__summary" data-profile-summary>补充课程与专题教学资源。</p>
+            <div class="course-profile__details" data-profile-details hidden>
+            </div>
+            <dl class="course-profile__textbook" data-profile-textbook-section hidden>
+                <dt>课程教材</dt>
+                <dd>
+                    <span data-profile-textbook></span>
+                    <span data-profile-edition></span>
+                </dd>
+            </dl>
+        </header>
+        <figure class="course-profile__figure" data-profile-figure hidden>
+            <img data-profile-image alt="" decoding="async">
+            <figcaption data-profile-credit hidden>
+            </figcaption>
+        </figure>
+    </div>
+    <nav class="course-profile__navigation" aria-labelledby="course-entries-title">
+        <h2 id="course-entries-title">课程入口</h2>
+        <ul class="course-profile__links">
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/other/?tab=materials">课件与讲义<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/other/?tab=assignments">文件作业<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/other/?tab=quizzes">在线测试<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/other/?tab=surveys">课程问卷<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/other/?tab=messages">课程消息<span aria-hidden="true">↗</span></a></li>
+        </ul>
+    </nav>
 </article>
     </main>
+    <script defer src="https://bjmr-lab-portal.pages.dev/assets/course-profile.js"></script>
     <script>
         (() => {
             const button = document.getElementById("team-theme-toggle");

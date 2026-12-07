@@ -23,6 +23,7 @@
     </style>
 </noscript>
     <link type="image/png" rel="icon" sizes="96x96" href="../../assets/brand/team-symbol.png">
+    <link rel="stylesheet" href="../../css/course-profile.min.css">
     <script>
         try {
             if (localStorage.getItem("pref-theme") === "dark") {
@@ -63,18 +64,40 @@
     </ol>
 </nav>
 
-<article class="interior-page" aria-labelledby="interior-title">
-    <header class="interior-heading">
-        <h1 id="interior-title">康复功能评定学</h1>
-    </header>
-    <ul class="team-section-links">
-        <li><a href="https://bjmr-lab-portal.pages.dev/courses/functional-assessment/?tab=materials">课件与讲义</a></li>
-        <li><a href="https://bjmr-lab-portal.pages.dev/courses/functional-assessment/?tab=assignments">文件作业</a></li>
-        <li><a href="https://bjmr-lab-portal.pages.dev/courses/functional-assessment/?tab=quizzes">在线测试</a></li>
-        <li><a href="https://bjmr-lab-portal.pages.dev/courses/functional-assessment/?tab=surveys">课程问卷</a></li>
-    </ul>
+<article class="course-profile" data-course-profile="functional-assessment" aria-labelledby="course-title">
+    <div class="course-profile__hero">
+        <header class="course-profile__intro">
+            <h1 id="course-title">康复功能评定学</h1>
+            <p class="course-profile__summary" data-profile-summary>围绕康复中的功能测量与临床判断，学习如何选择评定方法、规范记录并解读结果。</p>
+            <div class="course-profile__details" data-profile-details>以关节活动度、肌力、平衡、步态及神经发育评定等为例，认识如何识别功能问题、确定康复目标和比较前后变化。
+            </div>
+            <dl class="course-profile__textbook" data-profile-textbook-section hidden>
+                <dt>课程教材</dt>
+                <dd>
+                    <span data-profile-textbook></span>
+                    <span data-profile-edition></span>
+                </dd>
+            </dl>
+        </header>
+        <figure class="course-profile__figure" data-profile-figure>
+            <img data-profile-image src="../../assets/courses/functional-assessment.webp" alt="治疗师引导受测者站在平衡评定平台上" decoding="async">
+            <figcaption data-profile-credit>平衡功能评定示意 · <a href="https://unsplash.com/photos/doctor-assisting-patient-on-a-scale-U0BBvZjCeOQ">Neuro Equilibrium / Unsplash</a> · <a href="https://unsplash.com/license">Unsplash License</a>
+            </figcaption>
+        </figure>
+    </div>
+    <nav class="course-profile__navigation" aria-labelledby="course-entries-title">
+        <h2 id="course-entries-title">课程入口</h2>
+        <ul class="course-profile__links">
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/functional-assessment/?tab=materials">课件与讲义<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/functional-assessment/?tab=assignments">文件作业<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/functional-assessment/?tab=quizzes">在线测试<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/functional-assessment/?tab=surveys">课程问卷<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://bjmr-lab-portal.pages.dev/courses/functional-assessment/?tab=messages">课程消息<span aria-hidden="true">↗</span></a></li>
+        </ul>
+    </nav>
 </article>
     </main>
+    <script defer src="https://bjmr-lab-portal.pages.dev/assets/course-profile.js"></script>
     <script>
         (() => {
             const button = document.getElementById("team-theme-toggle");
