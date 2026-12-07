@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="BJM-R Lab 膝关节力学生物学与全关节退变互动实验">
   <title>MECHANOSENSING LAB 4.2 | BJM-R Lab</title>
-  <link rel="stylesheet" href="styles-v4.2.css">
-  <script defer src="game-v4.2.js"></script>
+  <link rel="stylesheet" href="styles-v4.2.1.css">
+  <script defer src="game-v4.2.1.js"></script>
 </head>
 <body><main id="ms4">
-<div class="row" style="margin-bottom:16px">
- <div><div class="heading">BJM-R LAB · INTERACTIVE SCIENCE</div><div class="title">膝关节力学生物学</div><div class="muted">Mechanosensing &amp; Joint Homeostasis · v4.2</div></div>
- <div class="actions"><button id="ms4-demo" class="primary">播放完整过程</button><button id="ms4-reset">↺ 重置</button></div>
-</div>
+<header class="row game-header">
+ <h1>膝关节力学</h1>
+ <div class="actions">
+  <button type="button" id="ms4-demo" class="primary">演示</button>
+  <button type="button" id="ms4-reset">重置</button>
+ </div>
+</header>
 <div class="layout">
- <section class="panel" aria-label="全关节解剖示意">
-  <div class="row pad"><span class="heading">01 / WHOLE JOINT</span><span class="muted">冠状面 · 医学插画</span></div>
-  <svg xmlns="http://www.w3.org/2000/svg" id="ms4-joint" viewBox="0 0 390 405" role="img" aria-label="膝关节冠状剖面：股骨、胫骨、半月板、关节软骨、滑膜及关节囊">
+ <section class="panel" aria-label="膝关节">
+  <p class="game-hint" id="ms4-instruction">按住绿色软骨，模拟压力</p>
+  <svg xmlns="http://www.w3.org/2000/svg" id="ms4-joint" viewBox="0 0 390 405" role="img" aria-label="膝关节冠状剖面" aria-describedby="ms4-instruction">
 <defs>
  <radialGradient id="ms4-bg" cx=".46" cy=".45" r=".75"><stop stop-color="#ffffff"/><stop offset=".72" stop-color="#f5f8f4"/><stop offset="1" stop-color="#e9f0e9"/></radialGradient>
  <linearGradient id="ms4-bonegrad" x1="0" y1=".1" x2="1" y2=".25"><stop stop-color="#bca285"/><stop offset=".12" stop-color="#dccbb4"/><stop offset=".31" stop-color="#fcf6e6"/><stop offset=".52" stop-color="#efe4d0"/><stop offset=".78" stop-color="#e2cfb3"/><stop offset="1" stop-color="#bda184"/></linearGradient>
@@ -109,68 +112,40 @@
  <path data-syn="0" d="M101 144Q78 171 85 195Q73 222 97 265"/>
  <path data-syn="1" d="M289 144Q312 171 305 195Q317 222 293 265"/>
 </g>
-<!-- Atlas labeling outside the joint contours. -->
-<g pointer-events="none" font-family="system-ui,sans-serif" font-size="10" fill="#486e61">
- <g stroke="#83a698" stroke-width=".85" fill="none"><path d="M74 91H117L145 104"/><path d="M75 315H119L142 312"/><path d="M314 199H301L284 205"/><path d="M316 244H301L281 233"/><path d="M60 159L73 169"/></g>
- <text x="24" y="88" font-weight="600">股骨</text><text x="24" y="101" font-size="8" letter-spacing=".7">FEMUR</text>
- <text x="24" y="311" font-weight="600">胫骨</text><text x="24" y="324" font-size="8" letter-spacing=".7">TIBIA</text>
- <text x="316" y="194" font-weight="600">软骨</text><text x="316" y="207" font-size="8">CARTILAGE</text>
- <text x="316" y="239" font-weight="600">半月板</text><text x="316" y="251" font-size="8">MENISCUS</text>
- <text x="12" y="156" font-size="9">关节囊</text>
- <path d="M60 213H81" stroke="#bb7c78" stroke-width=".9" fill="none"/>
- <text x="15" y="209" font-weight="600" fill="#9f625e">滑膜</text><text x="15" y="221" font-size="8" fill="#9f625e">SYNOVIUM</text>
- <path d="M59 258L80 243" stroke="#85aeb4" stroke-width=".9" fill="none"/><text id="ms4-fluid-label" x="15" y="259" font-size="9" fill="#608e98">滑液</text>
-</g>
 <rect width="390" height="32" fill="url(#ms4-shaftfade)" pointer-events="none"/>
 <rect y="376" width="390" height="29" fill="url(#ms4-endfade)" pointer-events="none"/>
 </svg>
-
-  <div class="pad">
-   <div class="legend"><span><i style="background:#92cbbb"></i>关节软骨</span><span><i style="background:#dda29e"></i>滑膜</span><span><i style="background:#b6d9de"></i>滑液</span><span><i style="background:#698b90"></i>半月板</span></div>
-   <div class="hold-notice"><strong>长按绿色软骨进行压力负荷模拟。</strong>按住越久，负荷越大；松开卸载，已形成的损伤持续保留。</div>
-   <div class="muted" style="margin-top:5px">点击粉红色滑膜可查看滑膜剖面；加载时不会自动切换观察视图。</div>
-  </div>
  </section>
- <section aria-label="局部力学响应">
-  <div class="heading">02 / MECHANICAL RESPONSE</div>
-  <div class="state" id="ms4-state" aria-live="polite">健康关节 · 稳态</div>
-  <div class="muted" id="ms4-site">选择软骨或观察滑膜</div>
-  <div class="row" style="margin-top:12px"><span class="muted">当前模拟负荷</span><span class="num" id="ms4-load">0%</span></div>
-  <div class="meter"><span id="ms4-loadbar" style="background:#398a73"></span></div>
-  <div class="row muted"><span>轻度</span><span>中度</span><span>机械过载</span></div>
-  <div class="hold-meta"><span>本次按压 <strong id="ms4-holdtime">0.0 s</strong></span><span>峰值负荷 <strong id="ms4-peak">0%</strong></span></div>
-  <div class="detail" id="ms4-detail" aria-live="polite">轻按软骨，查看力学响应；持续按压及反复过载可引发累积性退变。</div>
-  <div class="panel">
-   <div class="pad">
-    <div class="heading">03 / MICROENVIRONMENT</div>
-    <div class="actions" style="margin-top:8px">
-     <button class="selected" data-tissue="cart" aria-pressed="true">软骨剖面</button>
-     <button data-tissue="syn" aria-pressed="false">滑膜剖面</button>
-    </div>
-    <div class="muted" id="ms4-tissuehead" style="margin-top:7px">分层软骨组织</div>
-   </div>
-   <canvas id="ms4-tissue" width="540" height="300" aria-label="关节软骨或滑膜的微观动态剖面">关节组织动态剖面</canvas>
-   <div class="muted pad" id="ms4-tissuecaption">表层扁平细胞、过渡层与深层细胞柱、钙化软骨及潮线。</div>
+ <section aria-label="模拟结果" class="game-readout">
+  <div class="row pressure">
+   <div class="state" id="ms4-state" aria-live="polite">稳态</div>
+   <div class="pressure-value"><span class="muted">负荷</span><span class="num" id="ms4-load">0%</span></div>
   </div>
-  <div style="margin-top:13px">
-   <div class="metric"><span>局部软骨完整性指数</span><strong id="ms4-integrity">100</strong></div><div class="track"><span id="ms4-intbar" style="width:100%;background:#65a389"></span></div>
-   <div class="metric"><span>软骨细胞存活指数（模拟）</span><strong id="ms4-survival">100</strong></div><div class="track"><span id="ms4-survivalbar" style="width:100%;background:#91b58e"></span></div>
+  <div class="meter" aria-hidden="true"><span id="ms4-loadbar"></span></div>
+  <section class="panel" aria-label="组织剖面">
+   <div class="actions pad">
+    <button type="button" class="selected" data-tissue="cart" aria-pressed="true">软骨</button>
+    <button type="button" data-tissue="syn" aria-pressed="false">滑膜</button>
+   </div>
+   <canvas id="ms4-tissue" width="540" height="300" aria-label="关节组织剖面">关节组织剖面</canvas>
+  </section>
+  <details class="game-more">
+   <summary>更多</summary>
+   <div class="hold-meta"><span>时长 <strong id="ms4-holdtime">0.0 s</strong></span><span>峰值 <strong id="ms4-peak">0%</strong></span></div>
+   <div class="metric"><span>软骨完整性</span><strong id="ms4-integrity">100</strong></div><div class="track"><span id="ms4-intbar" style="background:#65a389"></span></div>
+   <div class="metric"><span>细胞存活</span><strong id="ms4-survival">100</strong></div><div class="track"><span id="ms4-survivalbar" style="background:#91b58e"></span></div>
    <div class="metric"><span>滑膜炎症</span><strong id="ms4-infl">低</strong></div><div class="track"><span id="ms4-inbar" style="background:#c16d6a"></span></div>
    <div class="metric"><span>关节积液</span><strong id="ms4-eff">未见</strong></div><div class="track"><span id="ms4-effbar" style="background:#85b6c0"></span></div>
-   <div class="metric"><span>软骨下骨异常重塑</span><strong id="ms4-bone">未见</strong></div><div class="track"><span id="ms4-bbar" style="background:#af9c78"></span></div>
-  </div>
+   <div class="metric"><span>骨重塑</span><strong id="ms4-bone">未见</strong></div><div class="track"><span id="ms4-bbar" style="background:#af9c78"></span></div>
+   <div class="actions game-manual">
+    <select id="ms4-zone" aria-label="加载区域"><option value="0">左股骨软骨</option><option value="1">右股骨软骨</option><option value="2">左胫骨软骨</option><option value="3">右胫骨软骨</option></select>
+    <button type="button" data-load=".2">轻度</button>
+    <button type="button" data-load=".5">中度</button>
+    <button type="button" data-load=".95">重度</button>
+   </div>
+   <div class="row game-foot"><span>教学模拟</span><a href="docs/references.html" target="_blank" rel="noopener">图谱参考</a></div>
+  </details>
  </section>
 </div>
-<div class="stages" style="margin-top:15px">
- <div class="ms4-step"><b>01 机械刺激</b><span class="muted">组织压缩</span></div>
- <div class="ms4-step"><b>02 力学感知</b><span class="muted">细胞响应</span></div>
- <div class="ms4-step"><b>03 基质损伤</b><span class="muted">裂隙、缺损与细胞死亡</span></div>
- <div class="ms4-step"><b>04 慢性退变</b><span class="muted">滑膜炎与骨重塑</span></div>
-</div>
-<details style="margin-top:13px"><summary class="muted" style="cursor:pointer">辅助操作：指定区域和负荷</summary>
- <div class="actions" style="margin-top:8px"><select id="ms4-zone" aria-label="选择加载区域"><option value="0">图左股骨软骨</option><option value="1">图右股骨软骨</option><option value="2">图左胫骨软骨</option><option value="3">图右胫骨软骨</option></select><button data-load=".2">轻度</button><button data-load=".5">中度</button><button data-load=".95">重度</button></div>
-</details>
-<p class="muted" style="margin-top:13px">科普模拟模型：时间尺度经过加速，组织完整性、细胞存活指数、炎症等级及负荷均为模拟状态变量，并非临床定量指标。</p>
-<p class="muted" style="margin-top:6px">解剖与病理绘图参照开放医学图谱及研究文献，原创矢量重绘。详见 <a href="docs/references.html" target="_blank" rel="noopener">参考资料</a>。</p>
 <noscript><p>请启用 JavaScript 以运行互动实验。</p></noscript>
 </main></body></html>
