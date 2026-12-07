@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>把 PET/CT 上的棕色脂肪变成可比较的影像指标 | 骨关节力学感知与康复研究团队</title>
+<meta name="keywords" content="">
+<meta name="description" content="Nature 一项单中心研究用机器学习对 8,709 名患者的棕色脂肪做分区定量。本文精读影像覆盖、分割验证和测量误差，及其对骨关节影像研究的启发。">
+<meta name="author" content="">
+<link rel="canonical" href="../../../research/frontiers/pmid-42875491/">
+<link href="../../../assets/css/stylesheet.7158539aa19beaa39b73bb93b1efa0982b625d593f1291fe08b00514ca24c87f.css" rel="preload stylesheet" as="style">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh" href="../../../research/frontiers/pmid-42875491/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+    <link type="image/png" rel="icon" sizes="96x96" href="../../../assets/brand/team-symbol.png">
+    <link rel="stylesheet" href="../../../css/frontier-figure.min.ec197dda9fdd94b182917c89800b2c3bd1a211e37d513824dc8ae85ed5688680.css">
+    <script>
+        try {
+            if (localStorage.getItem("pref-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch {}
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+    <div class="site-shell header-layout">
+        <a class="site-brand" href="../../../index.html" aria-label="BJM-R Lab 首页">
+            <img class="site-brand-symbol" src="../../../assets/brand/team-symbol.png" alt="" width="96" height="96">
+            <span>BJM-R Lab</span>
+        </a>
+        <nav class="primary-nav" aria-label="主导航">
+            <ul>
+                <li><a href="../../../about/index.html">团队简介</a></li>
+                <li><a href="../../../research/index.html" class="is-ancestor">研究</a></li>
+                <li><a href="../../../teaching/index.html">课程</a></li>
+                <li><a href="../../../contact/index.html">联系</a></li>
+            </ul>
+        </nav>
+        <button class="theme-button" type="button" id="team-theme-toggle" aria-label="深色模式" aria-pressed="false" hidden>深色</button>
+    </div>
+</header>
+
+    <main id="main-content" class="site-shell site-main" tabindex="-1">
+
+<nav class="page-trail" aria-label="面包屑">
+    <ol>
+        <li><a href="../../../index.html">首页</a></li>
+        <li><a href="../../../research/index.html">研究</a></li>
+        <li><a href="../../../research/frontiers/index.html">学术前沿</a></li>
+    </ol>
+</nav>
+
+<article class="frontier-article" aria-labelledby="story-title">
+    <header class="frontier-article-head">
+        <a class="frontier-category" href="../../../research/frontiers/ai-methods/index.html">AI方法学进展</a>
+        <h1 id="story-title">把 PET/CT 上的棕色脂肪变成可比较的影像指标</h1>
+        <p class="frontier-intro">Nature 一项单中心研究用机器学习对 8,709 名患者的棕色脂肪做分区定量。本文精读影像覆盖、分割验证和测量误差，及其对骨关节影像研究的启发。</p>
+        <p class="frontier-stamp">
+            <span>精读发布 <time datetime="2026-12-07">2026-12-07</time></span>
+            <span>人体观察性研究</span>
+                    <span>回顾</span>
+        </p>
+    </header>
+    <section class="frontier-source" aria-labelledby="frontier-source-title">
+        <h2 id="frontier-source-title">原文信息</h2>
+        <p class="frontier-paper-title" lang="en">Artificial intelligence-enabled clinical phenotyping of human brown fat</p>
+        <p>Gómez-Banoy N, Barrero JA, Pinheiro de Carvalho LR, et al. · <cite>Nature</cite> · 2026-10-14</p>
+        <ul>
+            <li><a href="#research-figure-1">查看研究配图</a></li>
+            <li><a href="https://doi.org/10.1038/s41586-026-11162-7">DOI 10.1038/s41586-026-11162-7</a></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/42875491/">PubMed 42875491</a></li>
+            <li><a href="https://www.nature.com/articles/s41586-026-11162-7">阅读原文</a></li>
+        </ul>
+    </section>
+    <div class="frontier-prose">
+        <h2 id="为什么值得读">为什么值得读</h2>
+<p>同一批临床影像可以回答不同问题。读片报告说某处是否有可见的棕色脂肪，批量分割则让研究者比较每个部位有多少组织、摄取信号有多强，以及这些数值与病历中的临床指标有什么关系。Gómez-Banoy 等把此前开发的影像模型用于一项大型回顾性研究。对关节影像团队，可借鉴的是这条从病历筛选、分区定量到统计解释的路径。整套路径的可信度，取决于每一步各自获得了哪一类验证。</p>
+<h2 id="研究设计与对照">研究设计与对照</h2>
+<p>研究纳入美国一家肿瘤中心的成人临床氟脱氧葡萄糖 PET/CT 资料。至少有一次扫描报告可见棕色脂肪（BAT）的患者归为 BAT 阳性，其余归为阴性。合并早期和扩展队列后，共有 101,243 人，其中 8,897 人阳性。作者按年龄、性别、体质指数和扫描时的室外温度作倾向评分匹配，得到 8,897 名阳性和 17,405 名阴性患者。扩展队列来自同一中心的较晚时期，主要用于检查早期队列中已有的疾病关联能否重现。阳性组以首次报告 BAT 的检查作为索引扫描，阴性组用首次检查。诊断代码来自电子病历，提取截至各自的索引扫描后一年。这样的设定允许比较诊断与影像指标的关联，但两组的观察起点不同，重复扫描的机会也可能影响归类。 <a href="https://www.nature.com/articles/s41586-026-11162-7#Sec8">研究方法与队列流程</a></p>
+<p>量化步骤使用 TriDFusion（3DF）和 nnU-Net。软件按影像头信息把 PET 重采样到 CT 网格，让模型在同一坐标下同时看到摄取信号和解剖位置。模型分出颈部、锁骨上、纵隔、椎旁、腋窝和腹部六处，再把轮廓映回原始 PET 网格，按部位读出平均标准摄取值（SUV）和体积。论文把两者的乘积用于表示 BAT 代谢活动，体积以毫升计。这个指标会受到摄取强度和分割范围共同影响。小片高摄取与大片低摄取可以有相似的乘积，因此解读指标时仍需保留原始的体积和 SUV。 <a href="https://www.nature.com/articles/s41586-026-11162-7#Fig2">原文图 2a、b 与方法</a></p>
+<h2 id="关键结果与证据强度">关键结果与证据强度</h2>
+<p><strong>在已知阳性的患者中，8,709 人完成量化。</strong> 这占 8,897 名阳性的 97.9%。其余 188 人因 PET 与 CT 的视野不同而未能量化。这个百分数衡量的是既有片子的量化覆盖率，算法检出阴性、识别假阳性及轮廓精度需要各自的验证。论文使用的工作流已有一篇方法研究。使用 317 张阳性扫描建立标注和训练并做五折交叉验证时，锁骨上区域的平均 pseudo-Dice 为 <strong>0.567</strong>，腋窝为 <strong>0.218</strong>，腹部为 <strong>0.201</strong>。前作以 pseudo-Dice 概括五折验证中的轮廓重叠，数值越高表示与参考范围重叠越多。另一组与训练分开的 118 张扫描包含不同设备及不同视野，由三名医生按五级量表评阅，折算后的跨部位平均评阅得分为 <strong>90.43%</strong>。前作没有报告外院验证，评分也没有给出逐体素重叠或同人重复扫描的一致性。 <a href="https://www.nature.com/articles/s41586-026-11162-7#Fig2">Nature 量化方法</a> · <a href="https://doi.org/10.1186/s13550-025-01303-w">模型原始验证</a> · <a href="https://link.springer.com/article/10.1186/s13550-025-01303-w/tables/2">前作表 2</a></p>
+<figure class="frontier-figure" id="research-figure-1" tabindex="-1">
+    <a class="frontier-figure-image" href="../../../research/frontiers/pmid-42875491/figure-quantification.png" aria-label="查看原尺寸：上方显示 8,897 名棕色脂肪阳性患者中 8,709 名可量化、188 名因视野差异未量化。下方显示模型前作六部位五折平均 pseudo-Dice，其中锁骨上最高为 0.567，腋窝 0.218，腹部 0.201。">
+        <img src="../../../research/frontiers/pmid-42875491/figure-quantification.png" alt="上方显示 8,897 名棕色脂肪阳性患者中 8,709 名可量化、188 名因视野差异未量化。下方显示模型前作六部位五折平均 pseudo-Dice，其中锁骨上最高为 0.567，腋窝 0.218，腹部 0.201。" width="2320" height="1800" loading="lazy" decoding="async">
+        <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
+    </a>
+    <figcaption class="frontier-figure-caption">
+        <p>上方为 Nature 研究中 BAT 阳性患者的量化覆盖率。下方为另一篇模型方法研究的五折 pseudo-Dice 均值及折间标准差，来自 317 张扫描构成的训练及验证数据，独立评阅的 118 张扫描未纳入此图。两个面板衡量不同环节。</p>
+        <p class="frontier-figure-credit">
+            本站根据 Gómez-Banoy 等（Nature，2026，图 2a、b 与定量方法）和 Lafontaine 等（EJNMMI Research，2025，表 2）的公开数值重新绘制。 · <a href="https://link.springer.com/article/10.1186/s13550-025-01303-w/tables/2">图表来源</a>
+        </p>
+    </figcaption>
+</figure>
+<p><strong>从分区指标可以看见总量掩盖的差异。</strong> 作者用 8,709 名有量化数据的阳性患者分成三个活动水平，每组 2,903 人，以 17,405 名阴性患者为参照，校正年龄、性别、体质指数及室外温度。总 BAT 活动较高与 2 型糖尿病、房颤或房扑、冠心病及充血性心力衰竭的诊断优势较低有关，原文对这四项均报告 <em>P</em> &lt; 0.001。另一个有 6,033 人的分析显示，腋窝 BAT 活动和内脏脂肪面积呈负向关联，图 2f 在对数转换后的模型中给出 <strong>β = −0.077</strong>。这两个分析的样本不同。2026 年 11 月 27 日的更正将图 2c 图注的每组人数更改为 2,903，并纠正图 2f 中系数的负号，正文采用更正值。 <a href="https://www.nature.com/articles/s41586-026-11162-7/figures/2">原文图 2c、f</a> · <a href="https://www.nature.com/articles/s41586-026-11411-9">作者更正</a></p>
+<h2 id="局限与替代解释">局限与替代解释</h2>
+<p>这项研究把人工判定的有无转成了连续、分部位的测量。腋窝的例子值得重视：这个区域在模型前作中的轮廓重叠度相对低，后来在临床数据里的关联却较突出。两项结果回答的问题不同。统计关联可以在样本很大时看得清楚，分割偏差仍可能随解剖部位、设备或活动水平系统性变化。仅凭关联无法判断腋窝 BAT 在个体上的量化是否足够精确。回顾性资料也留下肿瘤类型、治疗、扫描时机等混杂与选择问题，且阳性主要反映常规扫描条件下能看到的 BAT。通用查看器有公开代码，Nature 正文所用分析代码与前作模型权重均须联系作者申请。 <a href="https://www.nature.com/articles/s41586-026-11162-7#data-availability">原文数据与代码说明</a> · <a href="https://doi.org/10.1186/s13550-025-01303-w">模型前作代码说明</a></p>
+<h2 id="对骨关节影像研究有什么启发">对骨关节影像研究有什么启发</h2>
+<p>把这个思路用于膝关节 MRI 的软骨分区或脂肪浸润，可以先定义部位及测量量，再把分割与随访拆开验证。内部测试应报告每个部位的精度和失败比例，另留设备或中心的独立图像，盲法比较轮廓与人工参考的一致性。若研究目的是判断康复前后的变化，还需要同人重复扫描和最小可检测变化，随后对照疼痛、步态或功能量表。这样能区分两类常见误差：测量值本身是否稳定，以及稳定的变化是否反映患者功能改善。</p>
+
+    </div>
+</article>
+    </main>
+    <script>
+        (() => {
+            const button = document.getElementById("team-theme-toggle");
+            const root = document.documentElement;
+            button.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+            button.hidden = false;
+            button.addEventListener("click", () => {
+                const dark = root.dataset.theme !== "dark";
+                root.dataset.theme = dark ? "dark" : "light";
+                button.setAttribute("aria-pressed", String(dark));
+                try { localStorage.setItem("pref-theme", root.dataset.theme); } catch {}
+            });
+        })();
+    </script>
+</body>
+</html>
