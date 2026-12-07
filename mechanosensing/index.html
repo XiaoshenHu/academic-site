@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="BJM-R Lab 膝关节力学生物学与全关节退变互动实验">
   <title>MECHANOSENSING LAB 4.2 | BJM-R Lab</title>
-  <link rel="stylesheet" href="styles-v4.2.2.css">
-  <script defer src="game-v4.2.2.js"></script>
+  <link rel="stylesheet" href="styles-v4.2.3.css">
+  <script defer src="game-v4.2.3.js"></script>
 </head>
 <body><main id="ms4">
 <header class="row game-header">
@@ -19,7 +19,7 @@
 <div class="layout">
  <section class="panel" aria-label="膝关节">
   <p class="game-hint" id="ms4-instruction">按住绿色软骨，模拟压力</p>
-  <svg xmlns="http://www.w3.org/2000/svg" id="ms4-joint" viewBox="0 0 390 405" role="img" aria-label="膝关节冠状剖面，标出股骨、胫骨、关节软骨、半月板、滑膜、关节囊和滑液" aria-describedby="ms4-instruction">
+  <svg xmlns="http://www.w3.org/2000/svg" id="ms4-joint" viewBox="0 68 390 270" role="img" aria-label="膝关节冠状剖面，标出股骨、胫骨、关节软骨、半月板、滑膜、关节囊和滑液" aria-describedby="ms4-instruction">
 <defs>
  <radialGradient id="ms4-bg" cx=".46" cy=".45" r=".75"><stop stop-color="#ffffff"/><stop offset=".72" stop-color="#f5f8f4"/><stop offset="1" stop-color="#e9f0e9"/></radialGradient>
  <linearGradient id="ms4-bonegrad" x1="0" y1=".1" x2="1" y2=".25"><stop stop-color="#bca285"/><stop offset=".12" stop-color="#dccbb4"/><stop offset=".31" stop-color="#fcf6e6"/><stop offset=".52" stop-color="#efe4d0"/><stop offset=".78" stop-color="#e2cfb3"/><stop offset="1" stop-color="#bda184"/></linearGradient>
@@ -43,9 +43,6 @@
  <clipPath id="ms42-porous"><use href="#ms42-marrow-f"/><use href="#ms42-marrow-t"/></clipPath>
  <linearGradient id="ms4-shaftfade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f3f7f1" stop-opacity=".95"/><stop offset="1" stop-color="#f3f7f1" stop-opacity="0"/></linearGradient>
  <linearGradient id="ms4-endfade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f0f5ee" stop-opacity="0"/><stop offset="1" stop-color="#f0f5ee" stop-opacity=".95"/></linearGradient>
- <marker id="ms4-anatomy-arrow" viewBox="0 0 7 7" refX="6.7" refY="3.5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
-  <path d="M0 0L7 3.5L0 7L1.8 3.5Z" fill="#426a5d"/>
- </marker>
 </defs>
 <rect width="390" height="405" fill="url(#ms4-bg)"/>
 <!-- Articular capsule, synovial cavity, and peripheral recesses. Bone covers the superior/inferior portions. -->
@@ -115,50 +112,54 @@
  <path data-syn="0" d="M101 144Q78 171 85 195Q73 222 97 265"/>
  <path data-syn="1" d="M289 144Q312 171 305 195Q317 222 293 265"/>
 </g>
-<rect width="390" height="32" fill="url(#ms4-shaftfade)" pointer-events="none"/>
-<rect y="376" width="390" height="29" fill="url(#ms4-endfade)" pointer-events="none"/>
+<rect y="68" width="390" height="26" fill="url(#ms4-shaftfade)" pointer-events="none"/>
+<rect y="318" width="390" height="20" fill="url(#ms4-endfade)" pointer-events="none"/>
 <g class="anatomy-labels" pointer-events="none" aria-hidden="true">
  <g>
-  <text x="10" y="88">股骨</text>
-  <path d="M46 83H112L143 104" marker-end="url(#ms4-anatomy-arrow)"/>
+  <text x="19" y="88">股骨</text><text x="19" y="100" class="anatomy-english">FEMUR</text>
+  <path d="M68 90H112L143 104"/>
  </g>
  <g>
-  <text x="10" y="146">关节囊</text>
-  <path d="M59 141L66 150L70 169" marker-end="url(#ms4-anatomy-arrow)"/>
+  <text x="12" y="151">关节囊</text>
+  <path d="M57 148L63 154L70 169"/>
+ </g>
+ <g class="anatomy-synovium">
+  <text x="15" y="207">滑膜</text><text x="15" y="220" class="anatomy-english">SYNOVIUM</text>
+  <path d="M66 210L84 213"/>
+ </g>
+ <g class="anatomy-fluid">
+  <text x="15" y="258">滑液</text>
+  <path d="M58 254L77 252L96 248"/>
  </g>
  <g>
-  <text x="10" y="198">滑膜</text>
-  <path d="M46 193H66L84 213" marker-end="url(#ms4-anatomy-arrow)"/>
+  <text x="19" y="313">胫骨</text><text x="19" y="326" class="anatomy-english">TIBIA</text>
+  <path d="M68 313H117L139 310"/>
  </g>
  <g>
-  <text x="10" y="251">滑液</text>
-  <path d="M46 246H68L96 248" marker-end="url(#ms4-anatomy-arrow)"/>
+  <text x="316" y="190">关节软骨</text><text x="316" y="203" class="anatomy-english">CARTILAGE</text>
+  <path d="M311 193H304L267 207"/>
  </g>
  <g>
-  <text x="10" y="316">胫骨</text>
-  <path d="M46 311H117L139 310" marker-end="url(#ms4-anatomy-arrow)"/>
- </g>
- <g>
-  <text x="380" y="184" text-anchor="end">关节软骨</text>
-  <path d="M316 179H309L267 207" marker-end="url(#ms4-anatomy-arrow)"/>
- </g>
- <g>
-  <text x="380" y="233" text-anchor="end">半月板</text>
-  <path d="M330 228H316L281 220" marker-end="url(#ms4-anatomy-arrow)"/>
+  <text x="316" y="236">半月板</text><text x="316" y="249" class="anatomy-english">MENISCUS</text>
+  <path d="M311 233H304L281 220"/>
  </g>
 </g>
 </svg>
  </section>
  <section aria-label="模拟结果" class="game-readout">
-  <div class="row pressure">
-   <div class="state" id="ms4-state" aria-live="polite">稳态</div>
-   <div class="pressure-value"><span class="muted">负荷</span><span class="num" id="ms4-load">0%</span></div>
-  </div>
-  <div class="meter" aria-hidden="true"><span id="ms4-loadbar"></span></div>
   <section class="panel" aria-label="组织剖面">
-   <div class="actions pad">
-    <button type="button" class="selected" data-tissue="cart" aria-pressed="true">软骨</button>
-    <button type="button" data-tissue="syn" aria-pressed="false">滑膜</button>
+   <div class="game-toolbar">
+    <div class="actions" role="group" aria-label="切换组织剖面">
+     <button type="button" class="selected" data-tissue="cart" aria-pressed="true">软骨</button>
+     <button type="button" data-tissue="syn" aria-pressed="false">滑膜</button>
+    </div>
+    <div class="game-pressure">
+     <div class="row pressure">
+      <div class="state" id="ms4-state" aria-live="polite">稳态</div>
+      <div class="pressure-value"><span class="muted">负荷</span><span class="num" id="ms4-load">0%</span></div>
+     </div>
+     <div class="meter" aria-hidden="true"><span id="ms4-loadbar"></span></div>
+    </div>
    </div>
    <canvas id="ms4-tissue" width="540" height="300" role="img" aria-label="关节组织剖面" aria-describedby="ms4-tissuecaption">关节组织剖面</canvas>
    <p id="ms4-tissuecaption" class="tissue-caption" aria-live="polite"></p>
