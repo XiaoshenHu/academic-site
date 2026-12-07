@@ -4,80 +4,97 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="BJM-R Lab 膝关节力学生物学与全关节退变互动实验">
-  <title>MECHANOSENSING LAB 4.1 | BJM-R Lab</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="game.js"></script>
+  <title>MECHANOSENSING LAB 4.2 | BJM-R Lab</title>
+  <link rel="stylesheet" href="styles-v4.2.css">
+  <script defer src="game-v4.2.js"></script>
 </head>
 <body><main id="ms4">
 <div class="row" style="margin-bottom:16px">
- <div><div class="heading">BJM-R LAB · INTERACTIVE SCIENCE</div><div class="title">膝关节力学生物学</div><div class="muted">Mechanosensing &amp; Joint Homeostasis · v4.1</div></div>
+ <div><div class="heading">BJM-R LAB · INTERACTIVE SCIENCE</div><div class="title">膝关节力学生物学</div><div class="muted">Mechanosensing &amp; Joint Homeostasis · v4.2</div></div>
  <div class="actions"><button id="ms4-demo" class="primary">播放完整过程</button><button id="ms4-reset">↺ 重置</button></div>
 </div>
 <div class="layout">
  <section class="panel" aria-label="全关节解剖示意">
-  <div class="row pad"><span class="heading">01 / WHOLE JOINT</span><span class="muted">全关节剖视</span></div>
-  <svg xmlns="http://www.w3.org/2000/svg" id="ms4-joint" viewBox="0 0 390 405" role="img" aria-label="膝关节冠状面剖视：关节软骨、滑膜、滑液、半月板与骨组织">
+  <div class="row pad"><span class="heading">01 / WHOLE JOINT</span><span class="muted">冠状面 · 医学插画</span></div>
+  <svg xmlns="http://www.w3.org/2000/svg" id="ms4-joint" viewBox="0 0 390 405" role="img" aria-label="膝关节冠状剖面：股骨、胫骨、半月板、关节软骨、滑膜及关节囊">
 <defs>
- <radialGradient id="ms4-bg" cx=".48" cy=".43" r=".72"><stop stop-color="#fbfdf9"/><stop offset="1" stop-color="#e0ebe5"/></radialGradient>
- <linearGradient id="ms4-bonegrad" x1="0" x2="1" y1="0" y2=".18"><stop stop-color="#c7c0ae"/><stop offset=".18" stop-color="#ded7c5"/><stop offset=".47" stop-color="#faf5e5"/><stop offset=".70" stop-color="#e7deca"/><stop offset="1" stop-color="#bfb8a7"/></linearGradient>
- <radialGradient id="ms4-marrow"><stop stop-color="#eee4cf"/><stop offset=".8" stop-color="#d9cdb3"/><stop offset="1" stop-color="#c7baa1"/></radialGradient>
- <linearGradient id="ms4-cartgrad" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#c3e7d9"/><stop offset=".45" stop-color="#92cbbb"/><stop offset="1" stop-color="#559e8a"/></linearGradient>
- <linearGradient id="ms4-mengrad"><stop stop-color="#a8c4c6"/><stop offset="1" stop-color="#557b80"/></linearGradient>
- <radialGradient id="ms4-fluidgrad"><stop stop-color="#9dcbd0"/><stop offset="1" stop-color="#d6ebec"/></radialGradient>
- <radialGradient id="ms4-damage"><stop stop-color="#9f6950" stop-opacity=".85"/><stop offset="1" stop-color="#d1a484" stop-opacity=".15"/></radialGradient>
- <pattern id="ms4-trab" width="26" height="27" patternUnits="userSpaceOnUse">
-  <path d="M-4 8Q3 4 7 13T19 12Q25 5 29 10M7 13Q10 22 18 27M19 12Q18 18 25 22M7 13Q3 17 0 26M12 0Q10 7 7 13" fill="none" stroke="#af9e7d" stroke-width=".9" opacity=".65"/>
-  <circle cx="7" cy="13" r="1.5" fill="#b5a685" opacity=".52"/>
-  <circle cx="19" cy="12" r="1.2" fill="#c1af90"/>
- </pattern>
- <path id="ms4-femur" d="M143 4H247C245 52 244 79 259 106C275 129 287 151 288 174C296 190 281 202 254 206C230 208 215 197 205 182Q195 173 185 182C175 199 158 208 139 206C114 203 99 194 102 174C104 150 124 125 134 106C148 81 145 50 143 4Z"/>
- <path id="ms4-tibia" d="M100 240Q120 230 144 234Q166 238 178 244L195 228L212 244Q231 238 248 234Q272 231 291 240L287 264Q279 282 263 292L246 402H145L132 292Q113 280 105 264Z"/>
+ <radialGradient id="ms4-bg" cx=".46" cy=".45" r=".75"><stop stop-color="#ffffff"/><stop offset=".72" stop-color="#f5f8f4"/><stop offset="1" stop-color="#e9f0e9"/></radialGradient>
+ <linearGradient id="ms4-bonegrad" x1="0" y1=".1" x2="1" y2=".25"><stop stop-color="#bca285"/><stop offset=".12" stop-color="#dccbb4"/><stop offset=".31" stop-color="#fcf6e6"/><stop offset=".52" stop-color="#efe4d0"/><stop offset=".78" stop-color="#e2cfb3"/><stop offset="1" stop-color="#bda184"/></linearGradient>
+ <radialGradient id="ms4-marrow" cx=".44" cy=".38" r=".65"><stop stop-color="#f0e0ca"/><stop offset=".76" stop-color="#dbc6a7"/><stop offset="1" stop-color="#c9b191"/></radialGradient>
+ <linearGradient id="ms42-medulla" x1="0" x2="1"><stop stop-color="#c6a88c" stop-opacity=".45"/><stop offset=".5" stop-color="#e9d8be" stop-opacity=".65"/><stop offset="1" stop-color="#b79977" stop-opacity=".4"/></linearGradient>
+ <radialGradient id="ms42-pore" cx=".38" cy=".30" r=".75"><stop stop-color="#a78668" stop-opacity=".60"/><stop offset=".65" stop-color="#bea184" stop-opacity=".64"/><stop offset="1" stop-color="#d6bfa0" stop-opacity=".30"/></radialGradient>
+ <radialGradient id="ms42-boneglow" cx=".42" cy=".28" r=".65"><stop stop-color="#fff8e9" stop-opacity=".40"/><stop offset="1" stop-color="#fff8e9" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ms4-cartgrad" x1="0" x2=".1" y1="0" y2="1"><stop stop-color="#e0f5e8"/><stop offset=".28" stop-color="#b5e2d4"/><stop offset=".70" stop-color="#86bcae"/><stop offset="1" stop-color="#4d9985"/></linearGradient>
+ <linearGradient id="ms42-carttib" x1="0" y1="1" x2=".08" y2="0"><stop stop-color="#58a38d"/><stop offset=".46" stop-color="#9fcebd"/><stop offset="1" stop-color="#e0f4e8"/></linearGradient>
+ <linearGradient id="ms4-mengrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9bb9c1"/><stop offset=".45" stop-color="#819ca5"/><stop offset="1" stop-color="#5d7f8a"/></linearGradient>
+ <linearGradient id="ms42-capsule" x1="0" x2="1"><stop stop-color="#a7b8ad"/><stop offset=".16" stop-color="#d1dfd1"/><stop offset=".50" stop-color="#e8eee6"/><stop offset=".84" stop-color="#d2ded1"/><stop offset="1" stop-color="#9db2a6"/></linearGradient>
+ <radialGradient id="ms4-fluidgrad"><stop stop-color="#8cc4cc" stop-opacity=".92"/><stop offset="1" stop-color="#ccedeb" stop-opacity=".62"/></radialGradient>
+ <linearGradient id="ms42-fluidwash" x1="0" x2=".2" y1="0" y2="1"><stop stop-color="#e8f6f7"/><stop offset=".42" stop-color="#b9dfe0"/><stop offset="1" stop-color="#e0efea"/></linearGradient>
+ <linearGradient id="ms42-lig" x1="0" y1="0" x2="1" y2=".3"><stop stop-color="#b3a07e"/><stop offset=".45" stop-color="#e0d3b2"/><stop offset="1" stop-color="#c2ae8d"/></linearGradient>
+ <radialGradient id="ms4-damage"><stop stop-color="#a66c56" stop-opacity=".90"/><stop offset="1" stop-color="#ca9d80" stop-opacity=".04"/></radialGradient>
+ <path id="ms4-femur" d="M143 -3 Q195 -1 247 -3 C242 54 245 82 257 104 C269 126 292 146 288 174 C286.50 177.17 284.83 187.67 279.00 193.00 C273.17 198.33 261.33 204.50 253.00 206.00 C244.67 207.50 237.00 206.00 229.00 202.00 C221.00 198.00 209.00 185.33 205.00 182.00 Q195 169 185 182 C181.33 185.17 170.67 197.00 163.00 201.00 C155.33 205.00 147.33 207.33 139.00 206.00 C130.67 204.67 119.17 198.33 113.00 193.00 C106.83 187.67 103.83 177.17 102.00 174.00 C98 150 121 126 134 105 C149 80 146 46 143 -3 Z"/>
+ <path id="ms4-tibia" d="M100 240 C103.50 238.67 113.67 233.00 121.00 232.00 C128.33 231.00 136.50 232.83 144.00 234.00 C151.50 235.17 160.33 237.33 166.00 239.00 C171.67 240.67 176.00 243.17 178.00 244.00 Q185 237 190 229 Q196 220 201 229 L212 244 C214.27 243.17 219.00 240.67 225.00 239.00 C231.00 237.33 240.33 235.17 248.00 234.00 C255.67 232.83 263.83 231.00 271.00 232.00 C278.17 233.00 287.67 238.67 291.00 240.00 C291 259 278 282 263 295 L249 409 L141 409 L129 295 C113 282 101 261 100 240 Z"/>
+ <path id="ms42-marrow-f" d="M152 0H236 Q232 72 250 108 Q281 150 280 172 Q285 189 254 199 Q226 199 205 172 Q195 161 185 172 Q162 201 139 199 Q111 195 110 174 Q112 151 142 111 Q158 70 152 0Z"/>
+ <path id="ms42-marrow-t" d="M109 248 Q143 241 178 252 L195 236 L212 252 Q250 240 281 248 Q276 279 254 288 L240 408 H151 L139 288 Q118 279 109 248Z"/>
  <clipPath id="ms4-boneclip"><use href="#ms4-femur"/><use href="#ms4-tibia"/></clipPath>
- <linearGradient id="ms4-shaftfade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e8f0eb" stop-opacity=".94"/><stop offset="1" stop-color="#e8f0eb" stop-opacity="0"/></linearGradient>
- <linearGradient id="ms4-endfade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e5eee8" stop-opacity="0"/><stop offset="1" stop-color="#e5eee8" stop-opacity=".94"/></linearGradient>
+ <clipPath id="ms42-porous"><use href="#ms42-marrow-f"/><use href="#ms42-marrow-t"/></clipPath>
+ <linearGradient id="ms4-shaftfade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f3f7f1" stop-opacity=".95"/><stop offset="1" stop-color="#f3f7f1" stop-opacity="0"/></linearGradient>
+ <linearGradient id="ms4-endfade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f0f5ee" stop-opacity="0"/><stop offset="1" stop-color="#f0f5ee" stop-opacity=".95"/></linearGradient>
 </defs>
 <rect width="390" height="405" fill="url(#ms4-bg)"/>
-<g fill="none" stroke="#82a89a" opacity=".14" stroke-width=".75">
- <circle cx="195" cy="214" r="120"/><circle cx="195" cy="214" r="152"/>
- <path d="M20 217H370M195 13V394" stroke-dasharray="3 6"/>
+<!-- Articular capsule, synovial cavity, and peripheral recesses. Bone covers the superior/inferior portions. -->
+<path d="M118 125C89 118 70 139 63 169C54 205 65 246 88 280Q106 295 129 289L261 289Q285 295 302 280C325 246 336 205 327 169C320 139 301 118 272 125Z" fill="url(#ms42-capsule)" stroke="#a2b1a4" stroke-width="1.1" opacity=".82"/>
+<path d="M118 139C91 132 79 155 77 180Q70 210 83 244Q100 269 116 271L274 271Q290 269 307 244Q320 210 313 180C311 155 299 132 272 139Z" fill="url(#ms42-fluidwash)" stroke="#c0d6d2" stroke-width=".8"/>
+<g fill="none" stroke="#819e90" stroke-width=".57" opacity=".4" stroke-linecap="round">
+ <path d="M102 133C77 142 67 174 68 198M69 211Q68 239 94 275M99 278L116 286M288 133C313 142 323 174 322 198M321 211Q322 239 296 275M291 278L274 286"/>
+ <path d="M88 137Q67 151 65 177M70 235Q79 264 99 280M302 137Q323 151 325 177M320 235Q311 264 291 280"/>
 </g>
-<!-- joint capsule, fluid recesses -->
-<path d="M112 131Q82 127 71 158Q55 198 69 235Q74 260 94 283L113 265Q98 243 100 220Q97 190 109 172L121 142Z" fill="#9fc3b5" opacity=".21" stroke="#719e90" stroke-width="1.5"/>
-<path d="M278 131Q308 127 319 158Q335 198 321 235Q316 260 296 283L277 265Q292 243 290 220Q293 190 281 172L269 142Z" fill="#9fc3b5" opacity=".21" stroke="#719e90" stroke-width="1.5"/>
 <path id="ms4-fluid0" d="M106 143Q77 152 78 181Q71 208 84 240Q88 256 98 265L123 243L114 204L126 171Z" fill="url(#ms4-fluidgrad)" opacity=".10"/>
 <path id="ms4-fluid1" d="M284 143Q313 152 312 181Q319 208 306 240Q302 256 292 265L267 243L276 204L264 171Z" fill="url(#ms4-fluidgrad)" opacity=".10"/>
-<path d="M86 205Q195 217 304 205L299 244Q195 224 91 244Z" fill="#b8dbd9" opacity=".29"/>
-<!-- cortical bone -->
-<use href="#ms4-femur" fill="url(#ms4-bonegrad)" stroke="#aba18a" stroke-width="1.35"/>
-<use href="#ms4-tibia" fill="url(#ms4-bonegrad)" stroke="#aba18a" stroke-width="1.35"/>
-<path d="M294 270Q307 257 316 274L311 290L303 402H283L291 309Z" fill="url(#ms4-bonegrad)" stroke="#aa9f89" stroke-width="1.2"/>
+<!-- Long bone cutaway: cortical shell and marrow, cancellous cavities, and load-bearing subchondral plate. -->
+<use href="#ms4-femur" fill="url(#ms4-bonegrad)" stroke="#a78e72" stroke-width="1.35"/>
+<use href="#ms4-tibia" fill="url(#ms4-bonegrad)" stroke="#a78e72" stroke-width="1.35"/>
+<path d="M295 276Q302 260 311 264Q321 271 312 290L305 406H284L291 310Q284 289 295 276Z" fill="url(#ms4-bonegrad)" stroke="#ad9579" stroke-width="1.15"/>
 <g clip-path="url(#ms4-boneclip)">
- <path d="M150 5H239Q236 67 254 113Q285 154 280 177Q273 195 254 199Q226 199 205 171L195 169L185 171Q162 200 139 199Q109 194 110 174Q114 143 142 112Q158 70 150 5Z" fill="url(#ms4-marrow)" opacity=".7"/>
- <path d="M109 248Q146 240 178 252L195 236L212 252Q249 240 281 248Q269 280 254 287L239 401H152L140 287Q117 275 109 248Z" fill="url(#ms4-marrow)" opacity=".74"/>
- <g id="ms4-trabecular"></g>
- <path d="M152 24Q165 96 146 129Q121 157 119 176M239 24Q225 96 242 129Q267 157 272 176M120 254Q140 276 153 289L156 352M270 254Q250 276 237 289L234 352" fill="none" stroke="#b7ac93" stroke-width="2.2" opacity=".58" stroke-linecap="round"/>
+ <use href="#ms42-marrow-f" fill="url(#ms4-marrow)" stroke="#ba9e80" stroke-width="1.0"/>
+ <use href="#ms42-marrow-t" fill="url(#ms4-marrow)" stroke="#ba9e80" stroke-width="1.0"/>
+ <path d="M165 -2Q155 68 153 102Q181 127 195 116Q212 128 239 103Q233 65 226 -2Z" fill="url(#ms42-medulla)" opacity=".64"/>
+ <path d="M151 326Q170 300 195 312Q219 300 240 325V405H150Z" fill="url(#ms42-medulla)" opacity=".65"/>
+ <g id="ms4-trabecular" clip-path="url(#ms42-porous)"></g>
+ <use href="#ms42-marrow-f" fill="url(#ms42-boneglow)" opacity=".67"/>
+ <use href="#ms42-marrow-t" fill="url(#ms42-boneglow)" opacity=".44"/>
+ <path d="M151 9Q161 67 148 102Q118 150 112 173M239 9Q228 67 242 102Q272 150 278 173M110 254Q126 285 144 298L153 398M280 254Q264 285 246 298L237 398" stroke="#fff9ec" stroke-width="3.2" fill="none" opacity=".43" stroke-linecap="round"/>
+ <path d="M162 9Q170 63 157 98M231 9Q220 63 233 98M156 324L164 402M235 324L228 402" stroke="#bfa385" stroke-width="1.4" opacity=".44" fill="none"/>
  <g id="ms4-plates"></g>
 </g>
-<!-- menisci and cruciate ligaments -->
-<path d="M95 233Q101 211 116 214Q129 218 143 235L112 238Z M295 233Q289 211 274 214Q261 218 247 235L278 238Z" fill="url(#ms4-mengrad)" stroke="#698b90" stroke-width=".9"/>
-<path d="M101 228Q114 221 130 231M289 228Q276 221 260 231" stroke="#d4e5df" stroke-width="1.3" fill="none" opacity=".65"/>
-<g opacity=".84" fill="none" stroke-linecap="round">
- <path d="M176 237Q184 211 209 184M215 237Q202 211 182 184" stroke="#b6a47d" stroke-width="10"/>
- <path d="M176 237Q184 211 209 184M215 237Q202 211 182 184" stroke="#e0d5b5" stroke-width="3.2"/>
+<!-- Cruciate ligaments, broad ribbons, partially obscured by the condylar projection. -->
+<path d="M174 237C178 218 188 205 207 182L217 188Q200 218 187 240Z" fill="url(#ms42-lig)" stroke="#ab997b" stroke-width=".8" opacity=".78"/>
+<path d="M210 238C203 219 194 207 180 185L171 193Q185 217 199 241Z" fill="url(#ms42-lig)" stroke="#ac997a" stroke-width=".8" opacity=".90"/>
+<g fill="none" stroke="#efe4c7" stroke-width=".68" opacity=".72" stroke-linecap="round">
+ <path d="M177 235Q187 212 210 185M181 236Q193 212 213 187M174 193Q185 217 202 237M178 189Q193 213 206 237"/>
+</g>
+<!-- Wedge-shaped meniscal cross-sections: peripheral rim thick, free inner edge thin. -->
+<path d="M97 237Q93 224 101 214Q111 209 124 218L143 234L125 234Q110 232 97 237Z" fill="url(#ms4-mengrad)" stroke="#698793" stroke-width=".9"/>
+<path d="M293 237Q297 224 290 215Q280 208 267 219L247 234L265 234Q280 232 293 237Z" fill="url(#ms4-mengrad)" stroke="#698793" stroke-width=".9"/>
+<g fill="none" stroke="#c8dce0" stroke-width=".86" opacity=".75">
+ <path d="M98 232Q116 221 137 233M99 227Q110 216 129 227M292 232Q274 222 253 233M291 227Q280 216 261 227"/>
 </g>
 <g id="ms4-cartilage"></g>
-<!-- synovial membrane -->
+<g id="ms42-cart-highlight" pointer-events="none"></g>
+<g id="ms42-osteophytes" pointer-events="none"></g>
+<!-- Synovium: lining of the joint capsule, with a fine vascular network. -->
 <g fill="none" stroke-linejoin="round" stroke-linecap="round">
  <path id="ms4-syn0" d="M103 143Q89 158 84 176T87 191T80 208T85 227T88 245T98 265" stroke="#dc8f8b" stroke-width="3.2" opacity=".7"/>
  <path id="ms4-syn1" d="M287 143Q301 158 306 176T303 191T310 208T305 227T302 245T292 265" stroke="#dc8f8b" stroke-width="3.2" opacity=".7"/>
- <g id="ms4-vessels0" stroke="#ae464a" opacity=".1">
-  <path d="M90 151Q83 176 85 194Q73 212 86 233T96 259M85 173L78 181M85 194L93 201M80 211L73 219M86 233L78 244" stroke-width="1.3"/>
-  <path d="M88 161L96 169M84 186L76 193M85 224L94 230" stroke-width=".7"/>
+ <g id="ms4-vessels0" stroke="#a8494d" opacity=".17">
+  <path d="M99 148C88 162 89 178 84 192Q81 205 86 216T91 243Q95 252 96 260M88 169Q91 176 95 179M85 191Q89 198 96 200M86 219Q91 225 94 226M90 241Q87 245 86 249" stroke-width="1.05"/>
+  <path d="M91 159L94 165M86 183L81 187M85 209L80 213M89 233L93 236M94 254L90 257" stroke-width=".6"/>
  </g>
- <g id="ms4-vessels1" stroke="#ae464a" opacity=".1" transform="translate(390 0) scale(-1 1)">
-  <path d="M90 151Q83 176 85 194Q73 212 86 233T96 259M85 173L78 181M85 194L93 201M80 211L73 219M86 233L78 244" stroke-width="1.3"/>
-  <path d="M88 161L96 169M84 186L76 193M85 224L94 230" stroke-width=".7"/>
+ <g id="ms4-vessels1" stroke="#a8494d" opacity=".17" transform="translate(390 0) scale(-1 1)">
+  <path d="M99 148C88 162 89 178 84 192Q81 205 86 216T91 243Q95 252 96 260M88 169Q91 176 95 179M85 191Q89 198 96 200M86 219Q91 225 94 226M90 241Q87 245 86 249" stroke-width="1.05"/>
+  <path d="M91 159L94 165M86 183L81 187M85 209L80 213M89 233L93 236M94 254L90 257" stroke-width=".6"/>
  </g>
+ <g id="ms42-villi" pointer-events="none"></g>
 </g>
 <g id="ms4-lesions" pointer-events="none"></g>
 <g pointer-events="none">
@@ -85,24 +102,27 @@
  <circle id="ms4-ring" cx="140" cy="207" r="15" fill="none" stroke-width="1.5" opacity="0"/>
  <circle id="ms4-dot" cx="140" cy="207" r="3" opacity="0"/>
  <path id="ms4-arrow" d="" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
- <ellipse id="ms4-synfocus" cx="84" cy="208" rx="20" ry="44" fill="none" stroke="#bc716f" stroke-width="1.3" stroke-dasharray="3 4" opacity="0"/>
+ <ellipse id="ms4-synfocus" cx="84" cy="208" rx="20" ry="44" fill="none" stroke="#ba7773" stroke-width="1.3" stroke-dasharray="3 4" opacity="0"/>
 </g>
 <g id="ms4-hits"></g>
-<g fill="none" stroke="transparent" stroke-width="25" style="pointer-events:stroke;cursor:pointer">
+<g fill="none" stroke="transparent" stroke-width="19" style="pointer-events:stroke;cursor:pointer">
  <path data-syn="0" d="M101 144Q78 171 85 195Q73 222 97 265"/>
  <path data-syn="1" d="M289 144Q312 171 305 195Q317 222 293 265"/>
 </g>
-<g pointer-events="none" font-family="system-ui,sans-serif" font-size="10" fill="#52796c">
- <path d="M75 96H135M75 319H135M313 198L292 207M315 241L283 233" stroke="#6f9b8b" stroke-width=".8" fill="none"/>
- <text x="24" y="91" font-weight="600">股骨</text><text x="24" y="103" font-size="8" letter-spacing=".7">FEMUR</text>
- <text x="24" y="314" font-weight="600">胫骨</text><text x="24" y="326" font-size="8" letter-spacing=".7">TIBIA</text>
- <text x="316" y="192" font-weight="600">软骨</text><text x="316" y="204" font-size="8">CARTILAGE</text>
- <text x="316" y="239">半月板</text><text x="316" y="251" font-size="8">MENISCUS</text>
- <path d="M60 213H81" stroke="#bf8683" stroke-width=".9" fill="none"/>
- <text x="15" y="209" font-weight="600" fill="#a95d5b">滑膜</text><text x="15" y="221" font-size="8" fill="#a95d5b">SYNOVIUM</text><path d="M58 257L80 243" stroke="#86aeb1" stroke-width=".8" fill="none"/><text id="ms4-fluid-label" x="15" y="259" font-size="9" fill="#608e98">滑液</text>
+<!-- Atlas labeling outside the joint contours. -->
+<g pointer-events="none" font-family="system-ui,sans-serif" font-size="10" fill="#486e61">
+ <g stroke="#83a698" stroke-width=".85" fill="none"><path d="M74 91H117L145 104"/><path d="M75 315H119L142 312"/><path d="M314 199H301L284 205"/><path d="M316 244H301L281 233"/><path d="M60 159L73 169"/></g>
+ <text x="24" y="88" font-weight="600">股骨</text><text x="24" y="101" font-size="8" letter-spacing=".7">FEMUR</text>
+ <text x="24" y="311" font-weight="600">胫骨</text><text x="24" y="324" font-size="8" letter-spacing=".7">TIBIA</text>
+ <text x="316" y="194" font-weight="600">软骨</text><text x="316" y="207" font-size="8">CARTILAGE</text>
+ <text x="316" y="239" font-weight="600">半月板</text><text x="316" y="251" font-size="8">MENISCUS</text>
+ <text x="12" y="156" font-size="9">关节囊</text>
+ <path d="M60 213H81" stroke="#bb7c78" stroke-width=".9" fill="none"/>
+ <text x="15" y="209" font-weight="600" fill="#9f625e">滑膜</text><text x="15" y="221" font-size="8" fill="#9f625e">SYNOVIUM</text>
+ <path d="M59 258L80 243" stroke="#85aeb4" stroke-width=".9" fill="none"/><text id="ms4-fluid-label" x="15" y="259" font-size="9" fill="#608e98">滑液</text>
 </g>
-<rect width="390" height="40" fill="url(#ms4-shaftfade)" pointer-events="none"/>
-<rect y="365" width="390" height="40" fill="url(#ms4-endfade)" pointer-events="none"/>
+<rect width="390" height="32" fill="url(#ms4-shaftfade)" pointer-events="none"/>
+<rect y="376" width="390" height="29" fill="url(#ms4-endfade)" pointer-events="none"/>
 </svg>
 
   <div class="pad">
@@ -129,8 +149,8 @@
     </div>
     <div class="muted" id="ms4-tissuehead" style="margin-top:7px">分层软骨组织</div>
    </div>
-   <canvas id="ms4-tissue" width="420" height="250" aria-label="关节软骨或滑膜的微观动态剖面">关节组织动态剖面</canvas>
-   <div class="muted pad" id="ms4-tissuecaption">表层水平胶原、过渡层网状基质与深层垂直排列。</div>
+   <canvas id="ms4-tissue" width="540" height="300" aria-label="关节软骨或滑膜的微观动态剖面">关节组织动态剖面</canvas>
+   <div class="muted pad" id="ms4-tissuecaption">表层扁平细胞、过渡层与深层细胞柱、钙化软骨及潮线。</div>
   </div>
   <div style="margin-top:13px">
    <div class="metric"><span>局部软骨完整性指数</span><strong id="ms4-integrity">100</strong></div><div class="track"><span id="ms4-intbar" style="width:100%;background:#65a389"></span></div>
@@ -151,5 +171,6 @@
  <div class="actions" style="margin-top:8px"><select id="ms4-zone" aria-label="选择加载区域"><option value="0">图左股骨软骨</option><option value="1">图右股骨软骨</option><option value="2">图左胫骨软骨</option><option value="3">图右胫骨软骨</option></select><button data-load=".2">轻度</button><button data-load=".5">中度</button><button data-load=".95">重度</button></div>
 </details>
 <p class="muted" style="margin-top:13px">科普模拟模型：时间尺度经过加速，组织完整性、细胞存活指数、炎症等级及负荷均为模拟状态变量，并非临床定量指标。</p>
+<p class="muted" style="margin-top:6px">解剖与病理绘图参照开放医学图谱及研究文献，原创矢量重绘。详见 <a href="docs/references.html" target="_blank" rel="noopener">参考资料</a>。</p>
 <noscript><p>请启用 JavaScript 以运行互动实验。</p></noscript>
 </main></body></html>
