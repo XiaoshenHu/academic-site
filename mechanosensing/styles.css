@@ -1,0 +1,55 @@
+:root{
+  color-scheme:light;
+  --viz-text:#243e36;--viz-muted:#687c73;--viz-panel:#f6f9f6;--viz-card:#edf3ef;
+  --viz-border:#d6e2d9;--viz-accent:#78a997;--viz-accent-bg:#e2efe8;
+  --page-bg:#f6f8f5;--green:#448a76;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-width:0}
+body{background:var(--page-bg);color:var(--viz-text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}
+#ms4{min-width:0}
+#ms4 .heading{font-size:10px;font-weight:700;letter-spacing:1.8px;color:var(--green)}
+#ms4 .title{font-size:26px;font-weight:650;line-height:1.3;margin:5px 0}
+#ms4 .muted{font-size:12px;line-height:1.6;color:var(--viz-muted)}
+#ms4 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#ms4 .layout{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:18px;align-items:start}
+#ms4 .panel{border:1px solid var(--viz-border);background:var(--viz-panel);border-radius:15px;overflow:hidden}
+#ms4 .pad{padding:12px 14px}
+#ms4 svg,#ms4 canvas{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#ms4 .ms4-hit{fill:none;stroke:transparent;stroke-width:17px;pointer-events:stroke;cursor:crosshair;touch-action:none;-webkit-touch-callout:none}
+#ms4 .ms4-hit:hover{stroke:#458a7422}
+#ms4 button,#ms4 select{font-family:inherit;font-size:13px;border:1px solid var(--viz-border);background:var(--viz-card);color:var(--viz-text);padding:9px 13px;border-radius:8px;cursor:pointer}
+#ms4 button.primary{background:var(--viz-accent-bg);border-color:var(--viz-accent)}
+#ms4 button.selected{background:#e1eee7;color:#326b58;border-color:#91b9a9}
+#ms4 button[data-tissue="syn"].selected{background:#f5e3e1;color:#a15957;border-color:#d4a6a3}
+#ms4 button:focus-visible,#ms4 select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#ms4 .actions{display:flex;gap:7px;flex-wrap:wrap}
+#ms4 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--viz-muted)}
+#ms4 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+#ms4 .meter,#ms4 .track{height:5px;overflow:hidden;background:var(--viz-border);border-radius:8px;margin:5px 0 9px}
+#ms4 .meter{height:8px}
+#ms4 .meter span,#ms4 .track span{display:block;width:0;height:100%;border-radius:8px}
+#ms4 .num{font-variant-numeric:tabular-nums;font-size:24px;font-weight:650}
+#ms4 .state{font-size:24px;font-weight:650;line-height:1.25;margin:7px 0}
+#ms4 .detail{font-size:13px;line-height:1.65;padding:12px;background:var(--viz-card);border-radius:9px;margin:10px 0;min-height:56px}
+#ms4 .metric{display:flex;justify-content:space-between;gap:6px;font-size:12px}
+#ms4 .stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#ms4 .ms4-step{border-top:2px solid var(--viz-border);padding:9px 2px;font-size:12px}
+#ms4 .ms4-step b{display:block;margin-bottom:4px}
+#ms4 .hold-notice{margin-top:10px;line-height:1.6;font-size:13px;color:var(--viz-text)}
+#ms4 .hold-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--viz-muted);margin-top:7px}
+#ms4 .hold-meta strong{color:var(--viz-text);font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+ main{padding:12px}
+ #ms4 .layout{grid-template-columns:1fr;gap:12px}
+ #ms4 .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ms4 .detail{min-height:0}
+ #ms4 .title{font-size:22px}
+ #ms4 .state{font-size:22px}
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme]){color-scheme:dark;--viz-text:#e8eee9;--viz-muted:#b1c0b6;--viz-panel:#19251f;--viz-card:#24362c;--viz-border:#3d5148;--viz-accent:#7ba896;--viz-accent-bg:#304e3e;--page-bg:#18221d;--green:#92c5b1}
+}
+:root[data-theme="dark"]{color-scheme:dark;--viz-text:#e8eee9;--viz-muted:#b1c0b6;--viz-panel:#19251f;--viz-card:#24362c;--viz-border:#3d5148;--viz-accent:#7ba896;--viz-accent-bg:#304e3e;--page-bg:#18221d;--green:#92c5b1}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

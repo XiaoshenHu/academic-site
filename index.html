@@ -23,7 +23,8 @@
     </style>
 </noscript>
     <link type="image/png" rel="icon" sizes="96x96" href="./assets/brand/team-symbol.png">
-    <link rel="stylesheet" href="./css/home.min.7141df3c7505313cec017394582f97fdf215544d2641467cc9a28ab33cffd7e1.css">
+    <link rel="stylesheet" href="./css/home.min.bc03e7e672feb486dc4a1cc9cb3dfc759bfc9e7287a3297c17985ca603cafd37.css">
+    <script defer src="./mechanosensing/embed.js"></script>
     <script>
         try {
             if (localStorage.getItem("pref-theme") === "dark") {
@@ -157,7 +158,12 @@
 
     <main id="main-content" class="site-shell site-main" tabindex="-1">
 
-<div id="joint-game-slot" class="home-game-slot"></div>
+<section id="joint-game-slot" class="home-game-slot" aria-label="膝关节力学感知互动实验">
+    <a class="home-game-open" href="./mechanosensing/index.html">独立打开互动实验</a>
+    <iframe data-mechanosensing-embed src="./mechanosensing/index.html"
+        title="MECHANOSENSING LAB · 膝关节力学生物学互动实验"
+        loading="lazy" width="100%" height="960"></iframe>
+</section>
 
 <section class="home-frontiers" aria-labelledby="home-frontiers-title">
     <header class="home-frontiers-head">
