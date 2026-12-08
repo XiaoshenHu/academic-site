@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>静息脑网络能给腰痛研究增加哪些信息 | 骨关节力学感知与康复研究团队</title>
+<meta name="keywords" content="">
+<meta name="description" content="Science Advances 用无监督原型压缩静息态脑网络，再检验这些影像特征能否补充行为资料。本文核对分组、模型增益和跨中心验证的边界。">
+<meta name="author" content="">
+<link rel="canonical" href="../../../research/frontiers/pmid-43124179/">
+<link href="../../../assets/css/stylesheet.2669a1b371abdf6c84b97b1bc57133aea9866f7cfdf0b13e75ca99814dd9d544.css" rel="preload stylesheet" as="style">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh" href="../../../research/frontiers/pmid-43124179/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+    <link type="image/png" rel="icon" sizes="96x96" href="../../../assets/brand/team-symbol.png">
+    <link rel="stylesheet" href="../../../css/frontier-figure.min.ec197dda9fdd94b182917c89800b2c3bd1a211e37d513824dc8ae85ed5688680.css">
+    <script>
+        try {
+            if (localStorage.getItem("pref-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch {}
+    </script>
+    <script defer src="https://bjmr-lab-portal.pages.dev/assets/site-account.js?v=account-nav"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+    <div class="site-shell header-layout">
+        <a class="site-brand" href="../../../index.html" aria-label="BJM-R Lab 首页">
+            <img class="site-brand-symbol" src="../../../assets/brand/team-symbol.png" alt="" width="96" height="96">
+            <span>BJM-R Lab</span>
+        </a>
+        <nav class="primary-nav" aria-label="主导航" data-site-menus>
+            <ul class="primary-menu">
+                <li class="site-menu" data-site-menu="research">
+                    <a href="../../../research/frontiers/index.html" class="is-ancestor">学术前沿</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-research" aria-expanded="false" aria-label="学术前沿子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-research" data-site-menu-list>
+                        <li>
+                            <a href="../../../research/frontiers/bone-joint/index.html">骨关节研究进展</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/frontiers/wet-lab/index.html">湿试验方法学进展</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/frontiers/ai-methods/index.html">AI方法学进展</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/frontiers/mesoscopic-biology/index.html">介观生物学</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="team">
+                    <a href="../../../about/index.html">研究团队</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-team" aria-expanded="false" aria-label="研究团队子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-team" data-site-menu-list>
+                        <li>
+                            <a href="../../../about/index.html">团队介绍</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/team-research/index.html">团队研究</a>
+                        </li>
+                        <li>
+                            <a href="https://bjmr-lab-portal.pages.dev/team/">团队内部资料</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="courses">
+                    <a href="../../../teaching/index.html">专业课程</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-courses" aria-expanded="false" aria-label="专业课程子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-courses" data-site-menu-list>
+                        <li>
+                            <a href="../../../teaching/functional-assessment/index.html">康复功能评定学</a>
+                        </li>
+                        <li>
+                            <a href="../../../teaching/rehabilitation-therapy/index.html">康复疗法学</a>
+                        </li>
+                        <li>
+                            <a href="../../../teaching/tcm-clinical-rehabilitation/index.html">中医临床康复学</a>
+                        </li>
+                        <li>
+                            <a href="../../../teaching/other/index.html">其他</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="contact">
+                    <a href="../../../contact/index.html">联系方式</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-contact" aria-expanded="false" aria-label="联系方式子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-contact" data-site-menu-list>
+                        <li>
+                            <a href="../../../contact/index.html#team-address">团队地址</a>
+                        </li>
+                        <li>
+                            <a href="../../../contact/index.html#team-email">邮箱（推荐）</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="feedback">
+                    <a href="https://bjmr-lab-portal.pages.dev/feedback/">匿名吐槽</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-feedback" aria-expanded="false" aria-label="匿名吐槽子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-feedback" data-site-menu-list>
+                        <li>
+                            <a href="https://bjmr-lab-portal.pages.dev/feedback/">写条吐槽</a>
+                        </li>
+                        <li data-site-admin hidden>
+                            <a href="https://bjmr-lab-portal.pages.dev/feedback/inbox/">管理员入口</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="account" data-portal-entry>
+                    <a href="https://bjmr-lab-portal.pages.dev/portal/" data-site-account>登录</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-account" aria-expanded="false" aria-label="登录子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-account" data-site-menu-list>
+                        <li>
+                            <a href="https://bjmr-lab-portal.pages.dev/portal/" data-site-account>登录</a>
+                        </li>
+                        <li data-site-signed-in hidden><button type="button" data-site-logout>退出登录</button></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <button class="theme-button" type="button" id="team-theme-toggle" aria-label="深色模式" aria-pressed="false" hidden>
+            <svg data-theme-icon="moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 13.2A9 9 0 1 1 10.8 3 7 7 0 0 0 21 13.2Z"/>
+            </svg>
+            <svg data-theme-icon="sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+    <main id="main-content" class="site-shell site-main" tabindex="-1">
+
+<nav class="page-trail" aria-label="面包屑">
+    <ol>
+        <li><a href="../../../index.html">首页</a></li>
+        <li><a href="../../../research/index.html">研究</a></li>
+        <li><a href="../../../research/frontiers/index.html">学术前沿</a></li>
+    </ol>
+</nav>
+
+<article class="frontier-article" aria-labelledby="story-title">
+    <header class="frontier-article-head">
+        <a class="frontier-category" href="../../../research/frontiers/ai-methods/index.html">AI方法学进展</a>
+        <h1 id="story-title">静息脑网络能给腰痛研究增加哪些信息</h1>
+        <p class="frontier-intro">Science Advances 用无监督原型压缩静息态脑网络，再检验这些影像特征能否补充行为资料。本文核对分组、模型增益和跨中心验证的边界。</p>
+        <p class="frontier-stamp">
+            <span>精读发布 <time datetime="2026-12-08">2026-12-08</time></span>
+            <span>AI模型开发与验证</span>
+
+        </p>
+    </header>
+    <section class="frontier-source" aria-labelledby="frontier-source-title">
+        <h2 id="frontier-source-title">原文信息</h2>
+        <p class="frontier-paper-title" lang="en">Resting-state neural archetypes link specific cognitive strategies to chronic pain</p>
+        <p>Scarlatti F, Dormegny-Jeanjean L, Schefzik R, et al. · <cite>Science Advances</cite> · 2026-12-02</p>
+        <ul>
+            <li><a href="#research-figure-1">查看研究配图</a></li>
+            <li><a href="https://doi.org/10.1126/sciadv.aec7369">DOI 10.1126/sciadv.aec7369</a></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/43124179/">PubMed 43124179</a></li>
+            <li><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13826970.1/PMC13826970.1.pdf">阅读原文</a></li>
+        </ul>
+    </section>
+    <div class="frontier-prose">
+        <h2 id="为什么值得读">为什么值得读</h2>
+<p>给腰痛患者做一次静息态功能磁共振，能得到多组脑网络读数。逐个分析容易遇到重复比较的问题，全部交给分类器则难以说明哪些信息值得保留。Scarlatti 等先用无监督学习把脑网络变化压缩成受试者到几个参照点的距离，再把这些距离放进行为资料已有的预测模型。这样可以直接比较两件事，即腰痛组的影像分布是否不同，以及这个差异是否真能帮助识别个体。</p>
+<h2 id="研究设计与对照">研究设计与对照</h2>
+<p>研究先以欧洲八个中心的 IMAGEN 青年队列建立参考空间。质控后有 892 人，平均年龄约 19 岁，其中 777 人在约 22 岁时仍有可用影像。作者用组空间独立成分分析提取共同成分，从中保留 19 个静息态网络，以各网络所解释的血氧水平依赖信号变异比例构成影像特征。随后对这些特征降维，在主成分空间拟合三个顶点。行为量表和任务结果在拟合完成后才用来解释各顶点。这个方法保留人与各顶点之间的连续距离，分析时不必把每个人归成一个固定类别。 <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13826970.1/PMC13826970.1.pdf#page=3">原文图 1、2 与方法</a></p>
+<p>临床比较包括 76 名亚急性腰痛者、30 名慢性腰痛者和 24 名难治性抑郁患者。腰痛数据另外有 39 名按同一扫描方案采集的无痛对照。机器学习分析用的是另一套样本切分，只分析 565 名影像、量表和任务信息完整的 IMAGEN 受试者，结局定义为至少一个身体部位报告疼痛。分类器每轮用七个影像中心的资料训练，在第八个中心测试。研究比较行为与协变量基线、再加三个原型距离，以及再加全部 19 个网络特征三种方案。 <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13826970.1/PMC13826970.1.pdf">研究样本与预测分析</a></p>
+<h2 id="关键结果与证据强度">关键结果与证据强度</h2>
+<p><strong>腰痛组的脑网络分布发生偏移，距离值难以表示疼痛程度。</strong> 两组腰痛参与者均比 IMAGEN 青年更靠近 P 型顶点。这个顶点附近的青年在一项惩罚学习任务上得分较高，主要因为错误反应较少。使用同扫描方案的无痛对照时，腰痛组偏移方向仍相同。临床腰痛样本中，P 型距离与疼痛强度的相关为 Spearman ρ = 0.20，未经校正的 <em>P</em> = 0.044，未通过多重比较校正。组间位置的差异因此需要和疼痛强度的个体测量分开解释。 <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13826970.1/PMC13826970.1.pdf#page=6">原文图 2、4 及补图 S4</a></p>
+<figure class="frontier-figure" id="research-figure-1" tabindex="-1">
+    <a class="frontier-figure-image" href="../../../research/frontiers/pmid-43124179/figure-4-archetypes.webp" aria-label="查看原尺寸：原文图 4 以三角形示意三个脑网络原型，展示临床样本在两个主成分上的投影，并比较四组参与者到三个原型的距离。两组腰痛者到 P 型的距离整体较短。">
+        <img src="../../../research/frontiers/pmid-43124179/figure-4-archetypes.webp" alt="原文图 4 以三角形示意三个脑网络原型，展示临床样本在两个主成分上的投影，并比较四组参与者到三个原型的距离。两组腰痛者到 P 型的距离整体较短。" width="1600" height="1218" loading="lazy" decoding="async">
+        <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
+    </a>
+    <figcaption class="frontier-figure-caption">
+        <p>原文图 4。A 为三个原型的示意图。B 将亚急性腰痛 76 人、慢性腰痛 30 人及难治性抑郁 24 人投影到由 IMAGEN 892 人建立的二维参考空间。C 用原 19 维特征中的距离进行组间比较，灰色线段为自助法 95% 置信区间。原型位置为连续的影像坐标。</p>
+        <p class="frontier-figure-credit">
+            Scarlatti 等，Science Advances，2026，原图 4。完整转载，未修改。 · <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13826970.1/sciadv.aec7369-f4.webp">图表来源</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+    </figcaption>
+</figure>
+<p><strong>脑网络特征给非线性模型带来小幅增益。</strong> 在留一中心验证中，行为基线的平衡准确率为 66.04%，增加三个原型距离后为 69.67%，增加全部 19 个网络特征后为 67.15%。三个距离较行为基线的 ΔAUC 为 0.035（95% 置信区间 0.000 至 0.070，单侧 <em>P</em> = 0.025）。两种影像方案的 AUC 差异为 −0.015（95% 置信区间 −0.052 至 0.022），仍无法确认哪一种排序更好。用岭逻辑回归重复分析时，也未观察到可靠的影像增益。这里的平衡准确率和 AUC 分别衡量固定阈值下和跨阈值的表现，两个结果的排序可以不同。 <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13826970.1/PMC13826970.1.pdf#page=7">正文预测结果</a> · <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13826970.1/sciadv.aec7369_sm.pdf">补图 S10</a></p>
+<figure class="frontier-figure" id="research-figure-2" tabindex="-1">
+    <a class="frontier-figure-image" href="../../../research/frontiers/pmid-43124179/figure-predictive-gain.png" aria-label="查看原尺寸：散点及水平误差线显示：三原型距离相对行为基线的 AUC 增量为 0.035，19 个网络特征相对行为基线为 0.050，三原型距离相对 19 个网络特征为负 0.015。两种影像方案直接比较的置信区间跨过零。">
+        <img src="../../../research/frontiers/pmid-43124179/figure-predictive-gain.png" alt="散点及水平误差线显示：三原型距离相对行为基线的 AUC 增量为 0.035，19 个网络特征相对行为基线为 0.050，三原型距离相对 19 个网络特征为负 0.015。两种影像方案直接比较的置信区间跨过零。" width="1830" height="765" loading="lazy" decoding="async">
+        <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
+    </a>
+    <figcaption class="frontier-figure-caption">
+        <p>565 名完整资料参与者的非线性分类结果。点表示两方案的 AUC 差值，横线为作者报告的 95% 置信区间，竖线标示零差异。图中 0.000 为原文报告精度。并行的线性模型未显示相同的增益。</p>
+        <p class="frontier-figure-credit">
+            本站根据 Scarlatti 等（Science Advances，2026）预测结果和补图 S10 的比较口径重新绘制。 · <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13826970.1/PMC13826970.1.pdf">图表来源</a>
+        </p>
+    </figcaption>
+</figure>
+<h2 id="局限与替代解释">局限与替代解释</h2>
+<p>腰痛组和青年参考组的年龄、招募来源与扫描环境不同。同行扫描的无痛对照有助于辨别部分站点影响，但对照样本只来自腰痛研究的单个环境。原文的网络成分通过联合数据提取，主原型来自整个 IMAGEN 参考样本，留一中心所明确隔离的是分类器训练和标准化。现有报告尚不足以确认，网络与原型构建也完全独立于每个留出中心。要验证整个方法能否换中心运行，还需在训练中心内冻结整套特征提取流程，再投影到真正未参与建模的临床样本。 <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13826970.1/PMC13826970.1.pdf">组 ICA、原型分析与预测方法</a></p>
+<h2 id="对康复影像研究有什么启发">对康复影像研究有什么启发</h2>
+<p>腰痛康复研究可以先用功能受限、活动量、恐惧回避和既往疼痛史建立临床基线，再问影像是否对具体结局有可重复的增益。要回答功能恢复的问题，结局应预先设为随访时的步行或障碍量表变化，而不是把同日有无疼痛当作恢复的替代指标。比较全量网络数据与少量可解释影像特征时，应在同一批独立受试者上报告区分度、校准和预测误差，同时保留只用临床资料的对照。这样才能判断额外扫描带来的信息是否足以改变研究或临床决策。 <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13826970.1/PMC13826970.1.pdf">原文局限与讨论</a></p>
+
+    </div>
+</article>
+    </main>
+</body>
+</html>
