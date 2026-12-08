@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="BJM-R Lab 膝关节力学生物学与全关节退变互动实验">
   <title>MECHANOSENSING LAB 4.2 | BJM-R Lab</title>
-  <link rel="stylesheet" href="styles-v4.2.4.css">
-  <script defer src="game-v4.2.3.js"></script>
+  <link rel="stylesheet" href="styles-v4.2.5.css">
+  <script defer src="game-v4.2.5.js"></script>
 </head>
 <body><main id="ms4">
 <header class="row game-header">
@@ -149,9 +149,17 @@
  <section aria-label="模拟结果" class="game-readout">
   <section class="panel" aria-label="组织剖面">
    <div class="game-toolbar">
-    <div class="actions" role="group" aria-label="切换组织剖面">
-     <button type="button" class="selected" data-tissue="cart" aria-pressed="true">软骨</button>
-     <button type="button" data-tissue="syn" aria-pressed="false">滑膜</button>
+    <div class="tissue-selector" role="group" aria-label="切换组织剖面">
+     <button type="button" class="tissue-option selected" data-tissue="cart" aria-pressed="true" aria-controls="ms4-tissue">
+      <span class="tissue-swatch" aria-hidden="true"></span>
+      <span class="tissue-name">软骨<span lang="en" aria-hidden="true">Cartilage</span></span>
+      <span class="tissue-indicator" aria-hidden="true"></span>
+     </button>
+     <button type="button" class="tissue-option" data-tissue="syn" aria-pressed="false" aria-controls="ms4-tissue">
+      <span class="tissue-swatch" aria-hidden="true"></span>
+      <span class="tissue-name">滑膜<span lang="en" aria-hidden="true">Synovium</span></span>
+      <span class="tissue-indicator" aria-hidden="true"></span>
+     </button>
     </div>
     <div class="game-pressure">
      <div class="row pressure">
