@@ -3,108 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="BJM-R Lab 膝关节健康跑酷：探索运动中的机械负荷与关节稳态。">
+  <meta name="description" content="BJM-R Lab 膝关节健康跑酷">
   <meta name="theme-color" content="#23473a">
-  <title>JOINT RUN LAB · 膝关节健康跑酷 | BJM-R Lab</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="game.js"></script>
+  <title>膝关节健康跑酷 · BJM-R Lab</title>
+  <link rel="stylesheet" href="styles.css?v=wide-1">
+  <script defer src="game.js?v=wide-1"></script>
 </head>
 <body>
   <main class="app" aria-label="膝关节健康跑酷">
-    <header class="page-head">
-      <div class="brand">
-        <div class="eyebrow"><span class="brand-dot" aria-hidden="true"></span>BJM-R LAB <span> / </span> INTERACTIVE SCIENCE</div>
-        <h1><span>JOINT RUN LAB</span><span class="headline-divider" aria-hidden="true">·</span><span class="cn-title">膝关节健康跑酷</span></h1>
-        <p>在前进、跨越与节律中探索机械负荷和关节稳态。</p>
-      </div>
-      <nav class="game-actions" aria-label="游戏设置">
-        <button id="sound-btn" type="button" class="quiet-btn" aria-label="切换游戏声音">声音</button>
-        <button id="pause-btn" type="button" class="quiet-btn" aria-label="暂停或继续游戏">暂停</button>
-        <button id="retry-btn" type="button" class="quiet-btn" aria-label="重新开始">重开</button>
-      </nav>
-    </header>
+    <h1 class="page-title">膝关节健康跑酷</h1>
+    <div id="game-stage" class="stage">
+      <canvas id="game-canvas" tabindex="0" width="960" height="540" aria-label="膝关节健康跑酷场地" aria-describedby="game-hint">
+        当前浏览器不支持 Canvas，请尝试使用新版浏览器。
+      </canvas>
 
-    <div class="play-area">
-      <section class="game-shell" aria-label="游戏场地">
+      <div class="stage-top">
         <div class="hud">
-          <div class="hud-primary">
-            <div class="stat distance">
-              <span class="stat-label">行进距离 <small>DISTANCE</small></span>
-              <div class="stat-numbers"><strong id="score">0</strong><span class="stat-unit">m</span></div>
-            </div>
-            <div class="stat best-stat">
-              <span class="stat-label">最佳记录 <small>BEST</small></span>
-              <div class="stat-numbers"><strong id="best">0</strong><span class="stat-unit">m</span></div>
-            </div>
-            <div class="stat rhythm-stat">
-              <span class="stat-label">连续越障 <small>COMBO</small></span>
-              <strong id="combo">0</strong>
-            </div>
-            <div class="stat speed-stat">
-              <span class="stat-label">当前速度 <small>SPEED</small></span>
-              <strong id="speed-label">1.0×</strong>
-            </div>
+          <div class="stat">
+            <span class="stat-label">距离</span>
+            <span class="stat-value"><strong id="score">0</strong> m</span>
+          </div>
+          <div class="stat best-stat">
+            <span class="stat-label">最佳</span>
+            <span class="stat-value"><strong id="best">0</strong> m</span>
           </div>
           <div class="health-stat">
-            <div class="health-heading"><span class="stat-label">关节稳态指数 <small>SIMULATED</small></span><strong id="health-value">100%</strong></div>
-            <div class="health-track" id="health-track" role="progressbar" aria-label="模拟关节稳态指数" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="health-bar"></span></div>
+            <div class="health-heading"><span class="stat-label">模拟稳态</span><strong id="health-value">100%</strong></div>
+            <div id="health-track" class="health-track" role="progressbar" aria-label="模拟关节稳态指数" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="health-bar"></span></div>
           </div>
         </div>
 
-        <div class="game-board">
-          <div class="stage">
-            <canvas id="game-canvas" tabindex="0" width="960" height="540" aria-label="原创二维膝关节健康跑酷游戏。可用空格键跳跃，方向下键控制节律，也可使用触屏按钮。">
-              当前浏览器不支持 Canvas，请尝试使用新版浏览器。
-            </canvas>
-            <div id="overlay" class="overlay" role="dialog" aria-labelledby="overlay-title" aria-describedby="overlay-copy">
-              <div class="overlay-card">
-                <span class="overlay-kicker" id="overlay-kicker">BJM-R FIELD LAB</span>
-                <h2 id="overlay-title">准备出发</h2>
-                <p id="overlay-copy">跨越路上的障碍，保持平稳节律，探索机械负荷如何影响关节稳态。</p>
-                <div class="overlay-actions">
-                  <button id="start-btn" class="start-btn" type="button">开始跑酷 <span aria-hidden="true">→</span></button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="track-info">
-            <div class="track-stage"><span class="stage-dot" aria-hidden="true"></span><span id="stage-label">准备就绪</span></div>
-            <div id="event-label" class="event-label">探索运动与关节稳态</div>
-          </div>
+        <div class="game-actions" role="group" aria-label="游戏设置">
+          <button id="sound-btn" type="button" class="game-tool" aria-label="游戏声音" title="声音" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="sound-off" d="m16 9 5 6m0-6-5 6"/><path class="sound-on" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
+          </button>
+          <button id="pause-btn" type="button" class="game-tool" aria-label="暂停游戏" title="暂停或继续" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="pause-icon" d="M9 5v14m6-14v14"/><path class="play-icon" d="m9 5 11 7-11 7Z"/></svg>
+          </button>
+          <button id="retry-btn" type="button" class="game-tool" aria-label="重新开始" title="重新开始">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11a8 8 0 1 1 1.9 6.3M4 5v6h6"/></svg>
+          </button>
         </div>
-      </section>
+      </div>
 
-      <aside class="play-sidebar" aria-label="操作和道具">
-        <section class="control-deck" aria-label="游戏操作">
-          <button id="jump-btn" class="control-btn jump-btn" type="button" aria-label="跳跃，短按或长按">
-            <span class="control-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27V5M7 14l9-9 9 9" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="control-text"><strong>跳跃</strong><small>短按 / 长按</small></span>
-            <kbd class="key-hint">SPACE</kbd>
-          </button>
-          <button id="rhythm-btn" class="control-btn rhythm-btn" type="button" aria-label="平稳节奏">
-            <span class="control-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 17h5l4-10 6 18 5-8h4" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="control-text"><strong>平稳节奏</strong><small>按住调节步伐</small></span>
-            <kbd class="key-hint">↓</kbd>
-          </button>
-        </section>
+      <button id="rhythm-btn" type="button" class="game-tool rhythm-btn" aria-label="按住放慢节奏" aria-pressed="false" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg>
+        <span>减速</span>
+      </button>
 
-        <section class="trail-guide" aria-label="障碍和道具">
-          <div><img src="assets/rock.png" alt=""><span><strong>石块 · 木箱 · 沟渠</strong><small>跳跃避开</small></span></div>
-          <div><img src="assets/rough-icon.png" alt=""><span><strong>碎石 · 湿滑路段</strong><small>跳跃或按住平稳节奏</small></span></div>
-          <div><img src="assets/stability-1.png" alt=""><span><strong>绿色稳态补给</strong><small>模拟稳态 +8，并缓冲下一次碰撞</small></span></div>
-        </section>
-      </aside>
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <h2 id="overlay-title">准备出发</h2>
+          <p id="overlay-copy"></p>
+          <button id="start-btn" class="start-btn" type="button" disabled>点击开始</button>
+        </div>
+      </div>
     </div>
-    <div class="footer-panel">
-      <p id="game-status" role="status" aria-live="polite">准备就绪，点击开始跑酷。</p>
-      <div class="keys-note" aria-label="键盘快捷键"><span><kbd>SPACE</kbd> 跳跃</span><span><kbd>↓</kbd> 平稳节奏</span><span><kbd>P</kbd> 暂停</span></div>
+
+    <div class="game-info">
+      <p id="game-hint"><span class="hint-keyboard">点画面或按空格跳跃</span><span class="hint-touch">点画面跳跃</span><span aria-hidden="true"> · </span><span>按住「减速」</span></p>
+      <a class="game-credits" href="docs/credits.html" target="_blank" rel="noopener noreferrer">素材来源</a>
+      <p id="event-label" class="event-label"></p>
     </div>
-    <p class="model-notice">交互科普概念模型 · 游戏内数值、负荷和状态不代表真实人体关节测量值或临床判定阈值。<a href="docs/credits.html" target="_blank" rel="noopener noreferrer">美术素材来源</a></p>
+    <div class="visually-hidden">
+      <span id="stage-label"></span>
+      <span id="combo">0</span>
+      <span id="speed-label"></span>
+      <p id="game-status" role="status" aria-live="polite">正在加载游戏。</p>
+    </div>
   </main>
 </body>
 </html>

@@ -14,7 +14,7 @@
  class RunnerEngine {
   constructor(seed=42){this.reset(seed)}
   reset(seed=this.seed||42){
-   this.seed=seed;this.random=rng(seed);this.mode='ready';this.world=0;this.distance=0;this.health=100;this.combo=0;this.maxCombo=0;this.tokens=0;this.speed=130;this.rhythm=false;this.p={height:0,vy:0,grounded:true,jumpTime:0,runClock:0,hit:0};this.t=0;this.message='保持节奏，向前出发！';this.messageTime=5;this.events=[];this.obstacles=[];this.pickups=[];this.lastObstacleX=0;this.shield=0;this.particles=[];
+   this.seed=seed;this.random=rng(seed);this.mode='ready';this.world=0;this.distance=0;this.health=100;this.combo=0;this.maxCombo=0;this.tokens=0;this.speed=130;this.rhythm=false;this.p={height:0,vy:0,grounded:true,jumpTime:0,runClock:0,hit:0};this.t=0;this.message='';this.messageTime=0;this.events=[];this.obstacles=[];this.pickups=[];this.lastObstacleX=0;this.shield=0;this.particles=[];
    this.addObstacle('rock',285);this.addObstacle('crate',452);this.addObstacle('rough',644);this.addObstacle('puddle',832);this.addObstacle('gap',1025);this.addPickup(190,28);this.addPickup(548,53);this.addPickup(924,28);this.fillWorld();
   }
   get level(){return this.distance>=650?3:this.distance>=300?2:this.distance>=120?1:0}
@@ -273,9 +273,8 @@
    } catch { /* Audio is optional. */ }
   }
 
-  function overlay(show, kicker, title, copy, label) {
+  function overlay(show, title, copy, label) {
    q('overlay').hidden = !show;
-   set('overlay-kicker', kicker);
    set('overlay-title', title);
    set('overlay-copy', copy);
    set('start-btn', label);
@@ -283,6 +282,7 @@
   }
 
   function sync(force = false) {
+   if (game.mode === 'over' && lastMode !== 'over') clearControls();
    best = Math.max(best, game.distance);
    set('score', game.distance);
    set('best', best);
@@ -293,28 +293,26 @@
    set('speed-label', game.rhythm ? '平稳节奏' : game.level >= 2 ? '加速跑' : '自动前进');
    set('combo', game.combo);
    set('stage-label', game.stage);
-   set('event-label', game.messageTime > 0 || game.mode === 'over' ? game.message : '保持节奏 · 观察前方');
+   set('event-label', game.messageTime > 0 || game.mode === 'over' ? game.message : '');
    const status = { ready: '准备就绪', running: '游戏进行中', paused: '已暂停', over: '挑战结束' };
    set('game-status', status[game.mode]);
-   set('pause-btn', game.mode === 'paused' ? '继续' : '暂停');
+   q('pause-btn').setAttribute('aria-label', game.mode === 'paused' ? '继续游戏' : '暂停游戏');
    q('pause-btn').disabled = game.mode === 'ready' || game.mode === 'over';
-   q('jump-btn').disabled = !loaded || game.mode === 'over';
-   q('rhythm-btn').disabled = !loaded || game.mode === 'over';
+   q('rhythm-btn').disabled = !loaded || game.mode !== 'running';
    q('rhythm-btn').setAttribute('aria-pressed', String(input.rhythm));
-   q('jump-btn').setAttribute('aria-pressed', String(input.jumpHeld));
    q('sound-btn').setAttribute('aria-pressed', String(!muted));
-   set('sound-btn', muted ? '音效：关' : '音效：开');
    if (!force && lastMode === game.mode) return;
    lastMode = game.mode;
+   gameRoot.dataset.mode = game.mode;
    if (game.mode === 'ready') {
-    overlay(true, 'BJM-R LAB · 2D ENDLESS RUN', '健康跑酷', '越过障碍，适时放慢节奏，收集稳态补给。跑得越远，得分越高。', '开始跑步');
+    overlay(true, '准备出发', '', '点击开始');
    } else if (game.mode === 'running') {
-    overlay(false, '', '', '', '');
+    overlay(false, '', '', '');
    } else if (game.mode === 'paused') {
-    overlay(true, '已暂停', '保持节奏，休息一下', '准备好后继续挑战。', '继续跑步');
+    overlay(true, '已暂停', '', '继续');
     save();
    } else {
-    overlay(true, '本次挑战结束', '你跑了 ' + game.distance + ' m', '最佳距离 ' + best + ' m · 连续越障 ' + game.maxCombo + ' · 稳态补给 ' + game.tokens, '再跑一次');
+    overlay(true, '跑了 ' + game.distance + ' m', '最佳 ' + best + ' m', '再跑一次');
     save();
    }
   }
@@ -328,7 +326,6 @@
    heldRhythm.clear();
    input.jumpPressed = input.jumpHeld = input.rhythm = false;
    game.rhythm = false;
-   q('jump-btn').setAttribute('aria-pressed', 'false');
    q('rhythm-btn').setAttribute('aria-pressed', 'false');
   }
 
@@ -398,18 +395,18 @@
   }
 
   function jumpDown(source) {
-   if (game.mode === 'ready' || game.mode === 'paused') { go(); return; }
-   if (game.mode !== 'running') return;
+   if (game.mode !== 'running') {
+    go();
+    return;
+   }
    if (!input.jumpHeld) input.jumpPressed = true;
    heldJump.add(source);
    input.jumpHeld = true;
-   q('jump-btn').setAttribute('aria-pressed', 'true');
   }
 
   function jumpUp(source) {
    heldJump.delete(source);
    input.jumpHeld = Boolean(heldJump.size);
-   q('jump-btn').setAttribute('aria-pressed', String(input.jumpHeld));
   }
 
   function rhythmDown(source) {
@@ -429,20 +426,23 @@
    let pointerId = null;
    const source = Symbol();
    element.addEventListener('pointerdown', event => {
-    if (pointerId !== null || event.button !== 0 || !available()) return;
+    if (pointerId !== null || event.button !== 0 || !available(event)) return;
     event.preventDefault();
     pointerId = event.pointerId;
     try { element.setPointerCapture(pointerId); } catch { /* Window listeners still release. */ }
     down(source);
    });
-   const release = event => {
-    if (event.pointerId !== pointerId) return;
+   function release(event) {
+    if (pointerId === null || (event && event.pointerId !== pointerId)) return;
+    const activePointer = pointerId;
     pointerId = null;
     up(source);
-   };
+    if (element.hasPointerCapture(activePointer)) element.releasePointerCapture(activePointer);
+   }
    element.addEventListener('lostpointercapture', release);
    window.addEventListener('pointerup', release);
    window.addEventListener('pointercancel', release);
+   window.addEventListener('blur', () => release());
   }
 
   function bindControl(button, down, up) {
@@ -484,9 +484,21 @@
    }
    sync();
   });
-  bindControl(q('jump-btn'), jumpDown, jumpUp);
   bindControl(q('rhythm-btn'), rhythmDown, rhythmUp);
-  bindPointer(canvas, jumpDown, jumpUp, () => game.mode === 'running');
+  const board = q('game-stage');
+  const canUseBoard = event => loaded && panelVisible && !document.hidden && !event.target.closest('button');
+  let boardPressMode = null;
+  bindPointer(board, jumpDown, jumpUp, event => game.mode === 'running' && canUseBoard(event));
+  board.addEventListener('pointerdown', event => {
+   if (!event.isPrimary) return;
+   boardPressMode = event.button === 0 && game.mode !== 'running' && canUseBoard(event) ? game.mode : null;
+  });
+  board.addEventListener('pointercancel', () => { boardPressMode = null; });
+  board.addEventListener('click', event => {
+   const pressMode = boardPressMode;
+   boardPressMode = null;
+   if (pressMode === game.mode && canUseBoard(event)) go();
+  });
   document.addEventListener('keydown', event => {
    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
        ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target?.tagName)) return;
@@ -507,7 +519,10 @@
    if (rhythmKeys.has(event.code)) rhythmUp(event.code);
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-  window.addEventListener('blur', clearControls);
+  window.addEventListener('blur', () => {
+   boardPressMode = null;
+   clearControls();
+  });
   window.addEventListener('pagehide', () => { pause(); save(); });
 
   const main = document.querySelector('main');
