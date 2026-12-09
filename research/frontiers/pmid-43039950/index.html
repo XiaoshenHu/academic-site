@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>一套模型怎样同时生成肌力与两种肌电信号 | 骨关节力学感知与康复研究团队</title>
+<meta name="keywords" content="">
+<meta name="description" content="Nature Communications 发布 MyoGen，以人体运动单位放电数据约束神经肌肉模拟。本文梳理贝叶斯校准、跨肌群比较和模拟数据作为算法基准的用途。">
+<meta name="author" content="">
+<link rel="canonical" href="../../../research/frontiers/pmid-43039950/">
+<link href="../../../assets/css/stylesheet.2669a1b371abdf6c84b97b1bc57133aea9866f7cfdf0b13e75ca99814dd9d544.css" rel="preload stylesheet" as="style">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh" href="../../../research/frontiers/pmid-43039950/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+    <link type="image/png" rel="icon" sizes="96x96" href="../../../assets/brand/team-symbol.png">
+    <link rel="stylesheet" href="../../../css/frontier-source.min.031d320603ea26c11e9717fa9baf32c92340044e941b3f0a1cd9598950582a30.css">
+    <link rel="stylesheet" href="../../../css/frontier-figure.min.ec197dda9fdd94b182917c89800b2c3bd1a211e37d513824dc8ae85ed5688680.css">
+    <script>
+        try {
+            if (localStorage.getItem("pref-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch {}
+    </script>
+    <script defer src="https://bjmr-lab-portal.pages.dev/assets/site-account.js?v=account-nav"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+    <div class="site-shell header-layout">
+        <a class="site-brand" href="../../../index.html" aria-label="BJM-R Lab 首页">
+            <img class="site-brand-symbol" src="../../../assets/brand/team-symbol.png" alt="" width="96" height="96">
+            <span>BJM-R Lab</span>
+        </a>
+        <nav class="primary-nav" aria-label="主导航" data-site-menus>
+            <ul class="primary-menu">
+                <li class="site-menu" data-site-menu="research">
+                    <a href="../../../research/frontiers/index.html" class="is-ancestor">学术前沿</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-research" aria-expanded="false" aria-label="学术前沿子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-research" data-site-menu-list>
+                        <li>
+                            <a href="../../../research/frontiers/bone-joint/index.html">骨关节研究进展</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/frontiers/wet-lab/index.html">湿试验方法学进展</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/frontiers/ai-methods/index.html">AI方法学进展</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/frontiers/mesoscopic-biology/index.html">介观生物学</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="courses">
+                    <a href="../../../teaching/index.html">专业课程</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-courses" aria-expanded="false" aria-label="专业课程子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-courses" data-site-menu-list>
+                        <li>
+                            <a href="../../../teaching/functional-assessment/index.html">康复功能评定学</a>
+                        </li>
+                        <li>
+                            <a href="../../../teaching/rehabilitation-therapy/index.html">康复疗法学</a>
+                        </li>
+                        <li>
+                            <a href="../../../teaching/tcm-clinical-rehabilitation/index.html">中医临床康复学</a>
+                        </li>
+                        <li>
+                            <a href="../../../teaching/other/index.html">其他</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="team">
+                    <a href="../../../about/index.html">研究团队</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-team" aria-expanded="false" aria-label="研究团队子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-team" data-site-menu-list>
+                        <li>
+                            <a href="../../../about/index.html">团队介绍</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/team-research/index.html">团队研究</a>
+                        </li>
+                        <li>
+                            <a href="https://bjmr-lab-portal.pages.dev/team/">团队内部资料</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="contact">
+                    <a href="../../../contact/index.html">联系方式</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-contact" aria-expanded="false" aria-label="联系方式子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-contact" data-site-menu-list>
+                        <li>
+                            <a href="../../../contact/index.html#team-address">团队地址</a>
+                        </li>
+                        <li>
+                            <a href="../../../contact/index.html#team-email">邮箱（推荐）</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="feedback">
+                    <a href="https://bjmr-lab-portal.pages.dev/feedback/">匿名吐槽</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-feedback" aria-expanded="false" aria-label="匿名吐槽子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-feedback" data-site-menu-list>
+                        <li>
+                            <a href="https://bjmr-lab-portal.pages.dev/feedback/">写条吐槽</a>
+                        </li>
+                        <li data-site-admin hidden>
+                            <a href="https://bjmr-lab-portal.pages.dev/feedback/inbox/">管理员入口</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="account" data-portal-entry>
+                    <a href="https://bjmr-lab-portal.pages.dev/portal/" data-site-account>登录</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-account" aria-expanded="false" aria-label="登录子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-account" data-site-menu-list>
+                        <li>
+                            <a href="https://bjmr-lab-portal.pages.dev/portal/" data-site-account>登录</a>
+                        </li>
+                        <li data-site-signed-in hidden><button type="button" data-site-logout>退出登录</button></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <button class="theme-button" type="button" id="team-theme-toggle" aria-label="深色模式" aria-pressed="false" hidden>
+            <svg data-theme-icon="moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 13.2A9 9 0 1 1 10.8 3 7 7 0 0 0 21 13.2Z"/>
+            </svg>
+            <svg data-theme-icon="sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+    <main id="main-content" class="site-shell site-main" tabindex="-1">
+
+<nav class="page-trail" aria-label="面包屑">
+    <ol>
+        <li><a href="../../../index.html">首页</a></li>
+        <li><a href="../../../research/index.html">研究</a></li>
+        <li><a href="../../../research/frontiers/index.html">学术前沿</a></li>
+    </ol>
+</nav>
+
+<article class="frontier-article" aria-labelledby="story-title">
+    <header class="frontier-article-head">
+        <a class="frontier-category" href="../../../research/frontiers/ai-methods/index.html">AI方法学进展</a>
+        <h1 id="story-title">一套模型怎样同时生成肌力与两种肌电信号</h1>
+        <p class="frontier-intro">Nature Communications 发布 MyoGen，以人体运动单位放电数据约束神经肌肉模拟。本文梳理贝叶斯校准、跨肌群比较和模拟数据作为算法基准的用途。</p>
+        <p class="frontier-stamp">
+            <span>精读发布 <time datetime="2026-12-09">2026-12-09</time></span>
+            <span>方法或资源验证</span>
+
+        </p>
+    </header>
+    <section class="frontier-source" aria-labelledby="frontier-source-title">
+        <h2 id="frontier-source-title">原文信息</h2>
+        <p class="frontier-paper-title" lang="en">MyoGen: unified biophysical modeling of human neuromotor activity and resulting signals</p>
+        <p>Sîmpetru RC, G. Molinari R, Rohlf DR, et al. · <cite>Nature Communications</cite> · 2026-11-16</p>
+        <ul>
+            <li><a href="#research-figure-1">查看研究配图</a></li>
+            <li><a href="https://doi.org/10.1038/s41467-026-79273-3">DOI 10.1038/s41467-026-79273-3</a></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/43039950/">PubMed 43039950</a></li>
+            <li><a href="https://www.nature.com/articles/s41467-026-79273-3">阅读原文</a></li>
+        </ul>
+    </section>
+    <div class="frontier-prose">
+        <h2 id="为什么值得读">为什么值得读</h2>
+<p>研究膝伸肌控制时，高密度表面肌电可以多次采集，肌内肌电能提供更局部的信号，两者都只能观测一部分运动单位。肌电分解算法识别了哪些单位，又漏掉了哪些，通常很难从真实记录直接判断。MyoGen 先模拟运动单位的放电时刻，再用同一组放电生成肌内肌电、表面肌电和肌力。运行者知道模拟信号由哪些单位组成，便能逐个核对算法恢复出的放电。这个用途和模型能否预测某位患者的肌力，需要分别验证。 <a href="https://www.nature.com/articles/s41467-026-79273-3#Fig1">原文图 1–3</a></p>
+<h2 id="研究设计与对照">研究设计与对照</h2>
+<p>模型连接下行驱动、脊髓运动神经元、肌肉与电极记录。作者将 100 个 α 运动神经元的内在电生理参数固定，通过贝叶斯优化调整上游驱动，先模拟目标放电率与最大随意收缩，再生成 5% 至 90% 最大随意收缩的运动单位群体。实测参照分成两组，第一背侧骨间肌的 3 名健康参与者用于校准参考，另一组 3 名健康参与者的股外侧肌和股内侧肌用于检查跨肌群的放电统计。原文图 4B 共纳入 420 条「运动单位 × 单次收缩」的实测记录，分别为 174、120、126 条，独立的受试者总数仍是 6 人。 <a href="https://www.nature.com/articles/s41467-026-79273-3#Fig4">原文图 4 与验证方法</a></p>
+<p>对肌电分解的另一项检验完全在模拟中完成。作者从同一运动单位群体生成多通道表面肌电和单通道双极肌内肌电，再用既有分解工具恢复放电时刻。通过比较已知与恢复出的放电，计算各运动单位的 F1 分数，再按匹配结果检查误配。原文允许的时刻误差窗口两种模态不同，肌内为 ±5.0 毫秒，表面为 ±12.5 毫秒，因此两者的分数不能直接用来判断哪种采集方式更准确。实测肌电的放电统计用于约束模型，模拟肌电的已知放电用于检查分解，两类数据回答不同问题。 <a href="https://www.nature.com/articles/s41467-026-79273-3/figures/3">原文图 3</a></p>
+<h2 id="关键结果与证据强度">关键结果与证据强度</h2>
+<p><strong>模拟群体涵盖了大部分实测放电统计范围。</strong> 图 4B 报告平均放电率的几何覆盖为 99.8%，放电间隔变异系数为 96.8%。这两项是边际分布的覆盖度。即使两项数字都高，也不能据此说模型准确复现了每个运动单位的放电或肌力。作者还提取了模拟运动单位的兴奋阈值、电阻、膜时间常数和后超极化等指标，检查它们的范围是否与既有实验报告相符。图 5C 示例中，第 100 个模拟运动单位的放电率随输入电流增加，拟合斜率约为 2.85 脉冲每秒每纳安。这个例子说明模型中可检查输入与输出的关系，其数值属于该次模拟。 <a href="https://www.nature.com/articles/s41467-026-79273-3#Fig4">原文图 4、5 与统计方法</a></p>
+<figure class="frontier-figure" id="research-figure-1" tabindex="-1">
+    <a class="frontier-figure-image" href="../../../research/frontiers/pmid-43039950/figure-5-electrophysiology.png" aria-label="查看原尺寸：原文图 5 分面展示模拟运动单位的招募阈值、放电率对电流的增益、放电率与输入电流曲线，以及数项模拟电生理特征在单位群中的分布。">
+        <img src="../../../research/frontiers/pmid-43039950/figure-5-electrophysiology.png" alt="原文图 5 分面展示模拟运动单位的招募阈值、放电率对电流的增益、放电率与输入电流曲线，以及数项模拟电生理特征在单位群中的分布。" width="1997" height="1272" loading="lazy" decoding="async">
+        <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
+    </a>
+    <figcaption class="frontier-figure-caption">
+        <p>MyoGen 的模拟运动单位电生理参数。A–C 描述招募阈值和放电率与输入电流的关系，C 中示例为第 100 个模拟单位，斜率约为 2.85 脉冲每秒每纳安。D、E 展示模拟群体的电生理参数。各面板的点和曲线来自模拟，原文补表 6 给出对照的实验报道范围。</p>
+        <p class="frontier-figure-credit">
+            Sîmpetru、G. Molinari 等，Nature Communications，2026，原图 5。完整转载，未修改。 · <a href="https://www.nature.com/articles/s41467-026-79273-3/figures/5">图表来源</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+    </figcaption>
+</figure>
+<p><strong>模拟肌电可用于检验已知真值下的分解表现。</strong> 图 3G 显示，分解后的一部分运动单位能与已知放电序列逐一匹配。作者把它用于验证生成的信号包含可分离的信息。本研究没有用这一组模拟排序比较多个分解器在临床数据上的优劣。模拟真值提供的是可控参照。真实肌电中更弱、位置更深或相互重叠的单位仍可能无法识别。 <a href="https://www.nature.com/articles/s41467-026-79273-3#Fig3">原文图 3 与讨论</a></p>
+<h2 id="局限与替代解释">局限与替代解释</h2>
+<p>两组实测对照仅包含年轻健康者的等长任务，并且肌电采集和分解流程有差别。膝伸肌结果说明模拟统计可以覆盖另一类肌肉的观测范围，无法判断换成年长膝骨关节炎患者爬楼、步行或疲劳后的肌电，还能否保持同样的覆盖。放电参数、肌肉几何、电极位置和组织导电性共同影响波形，相似波形可能来自不同参数组合。模型提供由设定到信号的可检验推演，不能从表面肌电唯一反推个体的神经状态。论文开放了模拟代码和衍生统计，原始人体肌内肌电按伦理条款限制访问。 <a href="https://www.nature.com/articles/s41467-026-79273-3#data-availability">讨论、数据与代码说明</a></p>
+<h2 id="对骨关节康复研究有什么启发">对骨关节康复研究有什么启发</h2>
+<p>评估用于膝伸肌的肌电算法时，可先用已知放电真值的模拟信号，比较不同串扰、噪声和电极位置下的误配与漏检。再固定算法和判定标准，用独立受试者的真实肌电和同步测力评价误差及重复性，并分别报告等长和动态任务。模拟便于定位算法在哪些条件下容易出错，真实数据校验决定其测量结果是否适合解释训练前后的变化。 <a href="https://www.nature.com/articles/s41467-026-79273-3#code-availability">原文方法与可复用代码</a></p>
+<h2 id="对中医药研究的启发">对中医药研究的启发</h2>
+<p>若研究针刺联合抗阻训练能否改变膝骨关节炎患者的股四头肌募集，可让两组接受相同训练，比较加做针刺与加做对照操作后的变化。先用已知放电时刻的模拟信号检查肌电分解的漏检与误配，再用患者的真实肌电和同步测力复核。分开报告运动单位放电、膝伸力矩与起立表现，并记录盲法实施情况，才能区分测量变化、肌力变化和实际功能变化。</p>
+
+    </div>
+</article>
+    </main>
+</body>
+</html>
