@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>让软体关节跟上目标角度，先学会预测还是等偏了再纠正 | 骨关节力学感知与康复研究团队</title>
+<meta name="keywords" content="">
+<meta name="description" content="Bettini 等从少量台架轨迹学习软体人工肌肉的响应。两种单独控制和组合控制的角度误差，显示了提前预测与实时纠偏各自的作用。">
+<meta name="author" content="">
+<link rel="canonical" href="../../../research/frontiers/pmid-42893984/">
+<link href="../../../assets/css/stylesheet.ec451a0931499666b988022f7e9a52dde84dda3604e93a9b4c3e586e499a1e00.css" rel="preload stylesheet" as="style">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh" href="../../../research/frontiers/pmid-42893984/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+    <link type="image/png" rel="icon" sizes="96x96" href="../../../assets/brand/team-symbol.png">
+    <link rel="stylesheet" href="../../../css/frontier-source.min.031d320603ea26c11e9717fa9baf32c92340044e941b3f0a1cd9598950582a30.css">
+    <link rel="stylesheet" href="../../../css/frontier-figure.min.ec197dda9fdd94b182917c89800b2c3bd1a211e37d513824dc8ae85ed5688680.css">
+    <script>
+        try {
+            if (localStorage.getItem("pref-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch {}
+    </script>
+    <script defer src="https://bjmr-lab-portal.pages.dev/assets/site-account.js?v=account-nav"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+    <div class="site-shell header-layout">
+        <a class="site-brand" href="../../../index.html" aria-label="三火一木随记 · BJM-R Lab 首页">
+            <span class="site-brand-alias">三火一木随记</span>
+            <span class="site-brand-lab">
+                <img class="site-brand-symbol" src="../../../assets/brand/team-symbol.png" alt="" width="96" height="96">
+                <span lang="en">BJM-R Lab</span>
+            </span>
+        </a>
+        <nav class="primary-nav" aria-label="主导航" data-site-menus>
+            <ul class="primary-menu">
+                <li class="site-menu" data-site-menu="research">
+                    <a href="../../../research/frontiers/index.html" class="is-ancestor">学术前沿</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-research" aria-expanded="false" aria-label="学术前沿子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-research" data-site-menu-list>
+                        <li>
+                            <a href="../../../research/frontiers/bone-joint/index.html">骨关节研究进展</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/frontiers/wet-lab/index.html">湿试验方法学进展</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/frontiers/ai-methods/index.html">AI方法学进展</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/frontiers/mesoscopic-biology/index.html">介观生物学</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="courses">
+                    <a href="../../../teaching/index.html">专业课程</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-courses" aria-expanded="false" aria-label="专业课程子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-courses" data-site-menu-list>
+                        <li>
+                            <a href="../../../teaching/functional-assessment/index.html">康复功能评定学</a>
+                        </li>
+                        <li>
+                            <a href="../../../teaching/rehabilitation-therapy/index.html">康复疗法学</a>
+                        </li>
+                        <li>
+                            <a href="../../../teaching/tcm-clinical-rehabilitation/index.html">中医临床康复学</a>
+                        </li>
+                        <li>
+                            <a href="../../../teaching/other/index.html">其他</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="team">
+                    <a href="../../../about/index.html">研究团队</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-team" aria-expanded="false" aria-label="研究团队子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-team" data-site-menu-list>
+                        <li>
+                            <a href="../../../about/index.html">团队介绍</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/team-research/index.html">团队研究</a>
+                        </li>
+                        <li>
+                            <a href="https://bjmr-lab-portal.pages.dev/team/">团队内部资料</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="contact">
+                    <a href="../../../contact/index.html">联系方式</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-contact" aria-expanded="false" aria-label="联系方式子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-contact" data-site-menu-list>
+                        <li>
+                            <a href="../../../contact/index.html#team-address">团队地址</a>
+                        </li>
+                        <li>
+                            <a href="../../../contact/index.html#team-email">邮箱（推荐）</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="feedback">
+                    <a href="https://bjmr-lab-portal.pages.dev/feedback/">匿名吐槽</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-feedback" aria-expanded="false" aria-label="匿名吐槽子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-feedback" data-site-menu-list>
+                        <li>
+                            <a href="https://bjmr-lab-portal.pages.dev/feedback/">写条吐槽</a>
+                        </li>
+                        <li data-site-admin hidden>
+                            <a href="https://bjmr-lab-portal.pages.dev/feedback/inbox/">管理员入口</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="account" data-portal-entry>
+                    <a href="https://bjmr-lab-portal.pages.dev/portal/" data-site-account>登录</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-account" aria-expanded="false" aria-label="登录子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-account" data-site-menu-list>
+                        <li>
+                            <a href="https://bjmr-lab-portal.pages.dev/portal/" data-site-account>登录</a>
+                        </li>
+                        <li data-site-signed-in hidden><button type="button" data-site-logout>退出登录</button></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <button class="theme-button" type="button" id="team-theme-toggle" aria-label="深色模式" aria-pressed="false" hidden>
+            <svg data-theme-icon="moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 13.2A9 9 0 1 1 10.8 3 7 7 0 0 0 21 13.2Z"/>
+            </svg>
+            <svg data-theme-icon="sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+    <main id="main-content" class="site-shell site-main" tabindex="-1">
+
+<nav class="page-trail" aria-label="面包屑">
+    <ol>
+        <li><a href="../../../index.html">首页</a></li>
+        <li><a href="../../../research/index.html">研究</a></li>
+        <li><a href="../../../research/frontiers/index.html">学术前沿</a></li>
+    </ol>
+</nav>
+
+<article class="frontier-article" aria-labelledby="story-title">
+    <header class="frontier-article-head">
+        <a class="frontier-category" href="../../../research/frontiers/ai-methods/index.html">AI方法学进展</a>
+        <h1 id="story-title">让软体关节跟上目标角度，先学会预测还是等偏了再纠正</h1>
+        <p class="frontier-intro">Bettini 等从少量台架轨迹学习软体人工肌肉的响应。两种单独控制和组合控制的角度误差，显示了提前预测与实时纠偏各自的作用。</p>
+        <p class="frontier-stamp">
+            <span>精读发布 <time datetime="2026-12-13">2026-12-13</time></span>
+            <span>AI模型开发与验证</span>
+                    <span>回顾</span>
+        </p>
+    </header>
+    <section class="frontier-source" aria-labelledby="frontier-source-title">
+        <h2 id="frontier-source-title">原文信息</h2>
+        <p class="frontier-paper-title" lang="en">Nonlinear spectral modeling and control of soft-robotic muscles from data</p>
+        <p>Bettini L, Kazemipour A, Katzschmann RK, Haller G · <cite>Nature Communications</cite> · 2026-09-16 · 10897</p>
+        <ul>
+            <li><a href="#research-figure-1">查看研究配图</a></li>
+            <li><a href="https://doi.org/10.1038/s41467-026-77664-0">DOI 10.1038/s41467-026-77664-0</a></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/42893984/">PubMed 42893984</a></li>
+            <li><a href="https://www.nature.com/articles/s41467-026-77664-0">阅读原文</a></li>
+        </ul>
+    </section>
+    <div class="frontier-prose">
+        <h2 id="为什么值得读">为什么值得读</h2>
+<p>辅助训练装置若要带动一个关节按既定节律运动，什么时候发力、发力后关节会到哪里，都要估计得足够准。软体人工肌肉的变形会受负载、摩擦和之前的运动影响，同样的指令在往返时可能得到略有不同的角度。详细模拟每个部件有计算代价，单靠测到偏差以后再纠正，则可能在换向时跟不上。Bettini 等用台架数据学习一个计算简洁的响应模型，再实测它和反馈控制如何配合。这项工作把两个问题拆开了。先看模型能否预测设备的反应，再问这种预测能否让设备实际走得更准。<a href="https://www.nature.com/articles/s41467-026-77664-0">正式全文</a></p>
+<h2 id="研究设计与对照">研究设计与对照</h2>
+<p>研究先测量单个人工肌肉的收缩行程，再研究由两个肌肉交替牵引的台架关节。人工肌肉接到不同的驱动指令后，内部较快的变形会先衰减，输出再跟随缓慢变化的指令。研究把这段能随指令缓慢变化的响应近似为一条曲线，称为慢流形。模型依据台架采集的输入与输出数据，拟合可直接检查的函数。单肌肉模型用 <strong>7 条</strong>受外部驱动的轨迹拟合，关节模型用 <strong>3 条</strong>。每条轨迹包含一整段连续运动，轨迹数和设备数是两个不同的量。拟合后可以沿着响应曲线反推达到目标角需要的指令。研究称这种提前计算为前馈。<a href="https://www.nature.com/articles/s41467-026-77664-0#Sec6">原文建模与验证</a></p>
+<p>研究在同一台架保留三种控制方式。只用比例积分（PI）反馈时，系统根据当前偏差及此前累计偏差调整指令。只用模型前馈时，系统预先估计指令，但不根据实测角度继续调整。组合控制同时使用两者。反馈单用和组合控制各自在短校准轨迹上整定，然后锁定参数。在同一条未用于整定的随机目标轨迹上比较三种方式，沿用相同的指令限幅、变化率限制和离合器切换安排。<a href="https://www.nature.com/articles/s41467-026-77664-0#Sec7">原文控制对照</a></p>
+<h2 id="关键结果与证据强度">关键结果与证据强度</h2>
+<p><strong>慢流形预测捕捉到了实验装置的主要变化。</strong> 在原文图 6b 所示的单肌肉轨迹中，保留部分瞬态信息的模型和较简化的慢流形模型，归一化平均轨迹误差分别为 <strong>7.90%</strong> 和 <strong>8.16%</strong>。在台架关节的测试轨迹上，多项式慢流形模型的同名误差为 <strong>8.13%</strong>。两条轨迹的无量纲驱动变化速率分别为 <strong>0.28</strong> 和 <strong>0.22</strong>，较小的值表示驱动变化相对装置响应较慢。补图 2 对同一段记录试了四类拟合函数，误差落在 <strong>8.12%–8.20%</strong>，其中包括前馈神经网络与径向基函数神经网络。本次误差接近，单段测试不足以给模型排出稳定名次。多项式易于回算控制指令，作者因此将其用于控制实验。图中灰带用同一装置重复加载和卸载时的位移差估计，关节图将相应位移范围换算为角度。这个范围描述设备的滞回，模型误差的置信区间需另行估计。<a href="https://www.nature.com/articles/s41467-026-77664-0#Fig6">原文图 6</a> · <a href="https://www.nature.com/articles/s41467-026-77664-0#MOESM1">补图 2</a> · <a href="https://www.nature.com/articles/s41467-026-77664-0#Sec12">灰带估算方法</a></p>
+<figure class="frontier-figure" id="research-figure-1" tabindex="-1">
+    <a class="frontier-figure-image" href="../../../research/frontiers/pmid-42893984/figure-6-model-prediction.webp" aria-label="查看原尺寸：原文图6的四个面板。左侧分别是人工肌肉及关节组件，右侧显示实测轨迹、模型预测与灰色不确定范围。">
+        <img src="../../../research/frontiers/pmid-42893984/figure-6-model-prediction.webp" alt="原文图6的四个面板。左侧分别是人工肌肉及关节组件，右侧显示实测轨迹、模型预测与灰色不确定范围。" width="1599" height="686" loading="lazy" decoding="async">
+        <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
+    </a>
+    <figcaption class="frontier-figure-caption">
+        <p>原文图 6。a、b 为单个人工肌肉及其行程预测，纵轴单位是毫米。c、d 为双肌关节组件及角度预测，纵轴单位是度。灰带依据同一装置的重复响应估计，角度灰带由位移换算。</p>
+        <p class="frontier-figure-credit">
+            Leonardo Bettini、Amirhossein Kazemipour、Robert K. Katzschmann、George Haller，Nature Communications 17，10897（2026），图 6。© The Author(s) 2026。PMC 正刊原图整图转载，未修改。 · <a href="https://www.nature.com/articles/s41467-026-77664-0#Fig6">图表来源</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+    </figcaption>
+</figure>
+<p><strong>组合控制在约 60 秒的基准轨迹上贴得更紧。</strong> 在这条无量纲速率为 <strong>0.15</strong> 的轨迹上，仅反馈、仅前馈、组合控制的角度均方根误差依次为 <strong>7.63°、3.63°、2.38°</strong>，最大绝对误差依次为 <strong>26.00°、16.67°、10.41°</strong>。均方根误差概括整条轨迹的偏差，最大值反映一次最严重的偏离。组合组两项误差都较低，但仍有超过十度的瞬时偏差。补表 1 里，同一基准轨迹上的组合控制做了 <strong>5 次</strong>，均方根误差 <strong>2.35° ± 0.18°</strong>（均值 ± 标准差），两种单独控制各做 <strong>1 次</strong>。另一条变化更快、范围更大的随机轨迹上，仅前馈 <strong>1 次</strong>为 <strong>6.50°</strong>，组合 <strong>2 次</strong>为 <strong>5.36° ± 0.27°</strong>，未报告仅反馈的结果。正弦轨迹只测试组合控制 <strong>4 次</strong>，用来观察另一种平滑目标下的重复表现。同台架补测了若干任务，组间比较的稳定性仍受重复次数和装置数量限制。<a href="https://www.nature.com/articles/s41467-026-77664-0#Fig8">原文图 8</a> · <a href="https://www.nature.com/articles/s41467-026-77664-0#MOESM1">补表 1</a></p>
+<figure class="frontier-figure" id="research-figure-2" tabindex="-1">
+    <a class="frontier-figure-image" href="../../../research/frontiers/pmid-42893984/figure-8-angle-tracking.webp" aria-label="查看原尺寸：原文图8。a为三种控制的目标及实测角度，b为组合控制中的前馈和反馈信号，c为均方根误差和最大绝对误差。">
+        <img src="../../../research/frontiers/pmid-42893984/figure-8-angle-tracking.webp" alt="原文图8。a为三种控制的目标及实测角度，b为组合控制中的前馈和反馈信号，c为均方根误差和最大绝对误差。" width="1600" height="1303" loading="lazy" decoding="async">
+        <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
+    </a>
+    <figcaption class="frontier-figure-caption">
+        <p>原文图 8。a 叠加目标角度和三种控制方式的实测轨迹，插图为角度误差。b 分解组合控制的指令。c 汇总图示轨迹中各控制方式的两项角度误差，柱上保留原图的一位小数。</p>
+        <p class="frontier-figure-credit">
+            Leonardo Bettini、Amirhossein Kazemipour、Robert K. Katzschmann、George Haller，Nature Communications 17，10897（2026），图 8。© The Author(s) 2026。PMC 正刊原图整图转载，未修改。 · <a href="https://www.nature.com/articles/s41467-026-77664-0#Fig8">图表来源</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+    </figcaption>
+</figure>
+<h2 id="局限与替代解释">局限与替代解释</h2>
+<p>模型预测和控制试验的验证尺度分别看。作者公开的关节建模代码把一条长记录分成十段，取其中两段和另一条完整记录拟合模型，角度预测的绘图示例则选了这条长记录中未列入拟合的一段。拟合与预测片段来自同一装置与同次记录。图 8 另外测了未用于整定的目标轨迹，两项结果都还需跨装置验证。<a href="https://doi.org/10.5281/zenodo.21411485">公开关节建模脚本</a></p>
+<p>这个关节模型每次只让一侧人工肌肉工作，匹配的是角度，两侧同时发力能否控制关节刚度还有待验证。装置本身的响应若不再明显快于指令变化，例如负载改变或急转时，慢流形的近似也可能变差。论文的解析例子在快速外部驱动下就观察到预测偏差增大。原文展示了角度跟随和控制指令，没有在人体上检验训练效果，也没有用代谢或机械功说明助力效率。<a href="https://www.nature.com/articles/s41467-026-77664-0#Fig4">原文快速驱动对照</a> · <a href="https://www.nature.com/articles/s41467-026-77664-0#Sec8">原文讨论</a></p>
+<h2 id="研究启发">研究启发</h2>
+<p>测试康复训练装置时，可把常见的慢速屈伸和停顿后换向分开评价。先在若干固定负载下做台架校准，锁定模型和参数，再用留出的整条轨迹、训练中未见的变化负载和另一套同类装置复测。在相同的轨迹和指令限制下比较仅反馈和预测加反馈，同时报告整体角度误差、换向后最大偏差和恢复到可接受范围的时间。佩戴试验还可独立测量接触力和动作舒适度，检验角度贴合是否伴随更合适的帮助。若误差随装置更换或佩戴时间增大，可核对硬件差异和校准漂移。</p>
+<h2 id="对中医药研究的启发">对中医药研究的启发</h2>
+<p>评价太极练习中的缓慢重心转移，可另做一项使用惯性传感器的测量研究。这项构想借鉴校准和验证分离的做法。先在一组参与者中校准模型，估计膝屈曲角和左右承重转换的时刻。同步以视频运动学和双侧测力台的负重变化作为独立参照，预先规定转换时刻的判定方法。锁定模型后，在未参与校准的受试者及不同测试日复核误差，并把平稳动作与转向、停顿后的动作分别报告。若进一步比较太极与等时长、相近强度的一般平衡练习，可用独立参照观察负重对称性和动态平衡。先确认估计误差小于要辨认的动作变化，再由实际干预比较检验功法是否改善平衡。</p>
+
+    </div>
+</article>
+    </main>
+</body>
+</html>
