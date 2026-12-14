@@ -2,6 +2,13 @@
   const selector = document.querySelector('[data-game-tabs]');
   if (!selector) return;
 
+  // The running game is temporarily hidden from the homepage.
+  const showRunner = false;
+  if (!showRunner) {
+    document.getElementById('joint-run-tab')?.remove();
+    document.getElementById('joint-run-panel')?.remove();
+  }
+
   const games = Array.from(selector.querySelectorAll('[data-game-tab]'), (tab) => {
     const panel = document.getElementById(tab.getAttribute('aria-controls'));
     return { tab, panel, frame: panel.querySelector('[data-game-frame]'), name: tab.dataset.gameTab };
@@ -25,9 +32,11 @@
     selected = game;
     for (const item of games) {
       const active = item === game;
-      item.tab.setAttribute('aria-selected', String(active));
-      item.tab.tabIndex = active ? 0 : -1;
-      item.tab.toggleAttribute('data-game-current', active);
+      if (games.length > 1) {
+        item.tab.setAttribute('aria-selected', String(active));
+        item.tab.tabIndex = active ? 0 : -1;
+        item.tab.toggleAttribute('data-game-current', active);
+      }
       item.panel.hidden = !active;
     }
     if (game.frame.dataset.src && !game.frame.hasAttribute('src')) {
@@ -39,13 +48,18 @@
     if (focus) game.tab.focus();
   }
 
-  selector.setAttribute('role', 'tablist');
-  selector.setAttribute('aria-label', '切换小游戏');
+  if (games.length > 1) {
+    selector.setAttribute('role', 'tablist');
+    selector.setAttribute('aria-label', '切换小游戏');
+  } else {
+    selector.remove();
+  }
   games.forEach((game, index) => {
+    game.frame.addEventListener('load', () => syncFrame(game));
+    if (games.length < 2) return;
     game.tab.setAttribute('role', 'tab');
     game.panel.setAttribute('role', 'tabpanel');
     game.panel.setAttribute('aria-labelledby', game.tab.id);
-    game.frame.addEventListener('load', () => syncFrame(game));
     game.tab.addEventListener('click', (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
