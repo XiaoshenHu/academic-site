@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>从 270 个数减到 12 个，AI 预测双人互动的表现变了多少？ | 骨关节力学感知与康复研究团队</title>
+<meta name="keywords" content="">
+<meta name="description" content="看一段无声短片，判断两人是否正在交流，模型需要看清全身动作吗？用两张脸的位置和朝向代替全身三维关键点，五项预测的相关系数有升有降，算术平均差约为 &#43;0.007。交流和身体互动这两项，差值方向恰好相反。">
+<meta name="author" content="">
+<link rel="canonical" href="../../../research/frontiers/pmid-43213832/">
+<link href="../../../assets/css/stylesheet.ec451a0931499666b988022f7e9a52dde84dda3604e93a9b4c3e586e499a1e00.css" rel="preload stylesheet" as="style">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh" href="../../../research/frontiers/pmid-43213832/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+    <link type="image/png" rel="icon" sizes="96x96" href="../../../assets/brand/team-symbol.png">
+    <link rel="stylesheet" href="../../../css/frontier-source.min.031d320603ea26c11e9717fa9baf32c92340044e941b3f0a1cd9598950582a30.css">
+    <link rel="stylesheet" href="../../../css/frontier-figure.min.ec197dda9fdd94b182917c89800b2c3bd1a211e37d513824dc8ae85ed5688680.css">
+    <script>
+        try {
+            if (localStorage.getItem("pref-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch {}
+    </script>
+    <script defer src="https://bjmr-lab-portal.pages.dev/assets/site-account.js?v=account-nav"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+    <div class="site-shell header-layout">
+        <a class="site-brand" href="../../../index.html" aria-label="三火一木随记 · BJM-R Lab 首页">
+            <span class="site-brand-alias">三火一木随记</span>
+            <span class="site-brand-lab">
+                <img class="site-brand-symbol" src="../../../assets/brand/team-symbol.png" alt="" width="96" height="96">
+                <span lang="en">BJM-R Lab</span>
+            </span>
+        </a>
+        <nav class="primary-nav" aria-label="主导航" data-site-menus>
+            <ul class="primary-menu">
+                <li class="site-menu" data-site-menu="research">
+                    <a href="../../../research/frontiers/index.html" class="is-ancestor">学术前沿</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-research" aria-expanded="false" aria-label="学术前沿子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-research" data-site-menu-list>
+                        <li>
+                            <a href="../../../research/frontiers/bone-joint/index.html">骨关节研究进展</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/frontiers/wet-lab/index.html">湿试验方法学进展</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/frontiers/ai-methods/index.html">AI方法学进展</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/frontiers/mesoscopic-biology/index.html">介观生物学</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="courses">
+                    <a href="../../../teaching/index.html">专业课程</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-courses" aria-expanded="false" aria-label="专业课程子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-courses" data-site-menu-list>
+                        <li>
+                            <a href="../../../teaching/functional-assessment/index.html">康复功能评定学</a>
+                        </li>
+                        <li>
+                            <a href="../../../teaching/rehabilitation-therapy/index.html">康复疗法学</a>
+                        </li>
+                        <li>
+                            <a href="../../../teaching/tcm-clinical-rehabilitation/index.html">中医临床康复学</a>
+                        </li>
+                        <li>
+                            <a href="../../../teaching/other/index.html">其他</a>
+                        </li>
+                        <li>
+                            <a href="https://bjmr-lab-portal.pages.dev/feedback/">匿名吐槽</a>
+                        </li>
+                        <li data-site-admin hidden>
+                            <a href="https://bjmr-lab-portal.pages.dev/feedback/inbox/">吐槽收件箱</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="team">
+                    <a href="../../../about/index.html">研究团队</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-team" aria-expanded="false" aria-label="研究团队子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-team" data-site-menu-list>
+                        <li>
+                            <a href="../../../about/index.html">团队介绍</a>
+                        </li>
+                        <li>
+                            <a href="../../../research/team-research/index.html">团队研究</a>
+                        </li>
+                        <li>
+                            <a href="https://bjmr-lab-portal.pages.dev/team/">团队内部资料</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="contact">
+                    <a href="../../../contact/index.html">联系方式</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-contact" aria-expanded="false" aria-label="联系方式子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-contact" data-site-menu-list>
+                        <li>
+                            <a href="../../../contact/index.html#team-address">团队地址</a>
+                        </li>
+                        <li>
+                            <a href="../../../contact/index.html#team-email">邮箱（推荐）</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="site-menu" data-site-menu="account" data-portal-entry>
+                    <a href="https://bjmr-lab-portal.pages.dev/portal/" data-site-account>登录</a>
+                    <button type="button" data-site-menu-toggle aria-controls="site-menu-account" aria-expanded="false" aria-label="登录子菜单">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <ul id="site-menu-account" data-site-menu-list>
+                        <li>
+                            <a href="https://bjmr-lab-portal.pages.dev/portal/" data-site-account>登录</a>
+                        </li>
+                        <li data-site-signed-in hidden><button type="button" data-site-logout>退出登录</button></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <button class="theme-button" type="button" id="team-theme-toggle" aria-label="深色模式" aria-pressed="false" hidden>
+            <svg data-theme-icon="moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 13.2A9 9 0 1 1 10.8 3 7 7 0 0 0 21 13.2Z"/>
+            </svg>
+            <svg data-theme-icon="sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+    <main id="main-content" class="site-shell site-main" tabindex="-1">
+
+<nav class="page-trail" aria-label="面包屑">
+    <ol>
+        <li><a href="../../../index.html">首页</a></li>
+        <li><a href="../../../research/index.html">研究</a></li>
+        <li><a href="../../../research/frontiers/index.html">学术前沿</a></li>
+    </ol>
+</nav>
+
+<article class="frontier-article" aria-labelledby="story-title">
+    <header class="frontier-article-head">
+        <a class="frontier-category" href="../../../research/frontiers/ai-methods/index.html">AI方法学进展</a>
+        <h1 id="story-title">从 270 个数减到 12 个，AI 预测双人互动的表现变了多少？</h1>
+        <p class="frontier-intro">看一段无声短片，判断两人是否正在交流，模型需要看清全身动作吗？用两张脸的位置和朝向代替全身三维关键点，五项预测的相关系数有升有降，算术平均差约为 &#43;0.007。交流和身体互动这两项，差值方向恰好相反。</p>
+        <p class="frontier-stamp">
+            <span>精读发布 <time datetime="2027-01-01">2027-01-01</time></span>
+            <span>AI模型开发与验证</span>
+
+        </p>
+    </header>
+    <section class="frontier-source" aria-labelledby="frontier-source-title">
+        <h2 id="frontier-source-title">原文信息</h2>
+        <p class="frontier-paper-title" lang="en">Simple three-dimensional pose features support human and machine social scene understanding</p>
+        <p>Qin W, Isik L · <cite>Nature Machine Intelligence</cite> · 2026-12-07 · 1995–2005</p>
+        <ul>
+            <li><a href="#research-figure-1">查看研究配图</a></li>
+            <li><a href="https://doi.org/10.1038/s42256-026-01347-0">DOI 10.1038/s42256-026-01347-0</a></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/43213832/">PubMed 43213832</a></li>
+            <li><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13881622.1/PMC13881622.1.pdf">阅读原文</a></li>
+        </ul>
+    </section>
+    <div class="frontier-prose">
+        <h2 id="为什么值得读">为什么值得读</h2>
+<p>两个人并肩走进镜头，忽然一起停下。只看他们站在哪里、脸朝哪边，你大概能判断两人有没有在交谈。要判断其中一人有没有扶住另一人，你可能还想看看手放在了哪里。</p>
+<p>Wenshuo Qin 和 Leyla Isik 让模型预测观众看完短片后给出的评分。把两人全身的三维关键点简化为脸部位置和朝向，五项任务的预测相关系数有升有降，算术平均差约为 +0.007。若关心的是康复视频中两个人如何配合，值得把这个平均数拆开看。</p>
+<h2 id="研究设计与对照">研究设计与对照</h2>
+<p>研究从 Moments in Time 数据集中取了 250 段双人无声短片，每段 3 秒。观众按 1 至 5 分评价场景开阔程度、两人距离、彼此朝向、交流和身体互动。每项分数取至少 10 人的平均值。身体互动既包括直接接触，也包括跳舞这类协调动作。<a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13881622.1/PMC13881622.1.pdf#page=7">原文方法第 7 页</a></p>
+<p>研究者先用 4D Humans 从单机位视频估计两个人的姿态，再用 BEV 模型校正两人离镜头的远近。每人有 45 个关键点，每点记录三个坐标，两人合计 270 个数。精简方案仍从这批三维关键点出发，以双眼中点代表脸的位置，把从头部中心和颈部指向鼻尖的两个向量取平均，再换算成单位向量，代表脸的朝向。每人三个位置坐标、三个方向分量，两人共 12 个数。两套方案都沿时间取平均，每段视频只贡献一组特征。<a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13881622.1/PMC13881622.1.pdf#page=8">特征提取方法</a></p>
+<p>原定 200 段训练、50 段测试。核对作者的两份清单，未发现同名视频跨组。有 26 段因遮挡、人物出框等原因，算法在整段 90 帧中都没能同时识别两人。主分析统一保留 <strong>177 段训练、47 段测试</strong>。训练集和测试集分别排除 11.5% 和 6.0%。各方案只在能提取姿态的片段上比较。论文没有报告视觉网络在其余片段上的表现。</p>
+<p>研究还比较了 351 个预训练视觉模型。研究者在训练集中重复两轮五折交叉验证，选择提取特征的网络层，按各折训练数据做标准化。姿态特征省去了选层步骤。两类特征都用岭回归预测评分，通过限制回归系数的大小降低过拟合风险。最终用 47 段测试视频计算预测分数与观众平均分的皮尔逊相关系数 <em>r</em>。它衡量两组分数随视频变化的趋势有多一致，无法直接告诉我们每段视频差了几分。</p>
+<h2 id="关键结果与证据强度">关键结果与证据强度</h2>
+<p><strong>从 270 个数减到 12 个，哪些任务变了？</strong> 看图 3 最右边的两组柱。预测交流评分时，<em>r</em> 从 0.477 降至 0.437。预测身体互动评分时，<em>r</em> 却从 0.473 升至 0.550。若再去掉前后方向的信息，只保留画面平面上的位置与朝向，身体互动的 <em>r</em> 降到 0.300。</p>
+<figure class="frontier-figure" id="research-figure-1" tabindex="-1">
+    <a class="frontier-figure-image" href="../../../research/frontiers/pmid-43213832/figure-3.webp" aria-label="查看原尺寸：五组柱分别比较四种姿态表示。红柱在交流一项低于深绿柱，在身体互动一项高于深绿柱。橙柱在五项中均低于红柱。">
+        <img src="../../../research/frontiers/pmid-43213832/figure-3.webp" alt="五组柱分别比较四种姿态表示。红柱在交流一项低于深绿柱，在身体互动一项高于深绿柱。橙柱在五项中均低于红柱。" width="1600" height="653" loading="lazy" decoding="async">
+        <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
+    </a>
+    <figcaption class="frontier-figure-caption">
+        <p>原文图 3｜47 段测试视频。从左至右为场景开阔程度、两人距离、彼此朝向、交流和身体互动。深绿、浅绿分别为三维和二维全身关键点，红、橙分别为三维和二维位置与朝向。纵轴是预测分数与观众评分的相关系数，灰线代表观众评分的分半信度。</p>
+        <p class="frontier-figure-credit">
+            Wenshuo Qin、Leyla Isik，Nature Machine Intelligence（2026），图 3。© The Author(s) 2026。PMC 收录的正式版整图转载，未修改。 · <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13881622.1/PMC13881622.1.pdf#page=4">图表来源</a> · <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>
+        </p>
+    </figcaption>
+</figure>
+<p>从<a href="https://doi.org/10.5281/zenodo.23269800">作者公开的图表数据</a>中取出图 3 的数据表（fig3/bars.csv），用 12 维方案的 <em>r</em> 减去 270 维方案的 <em>r</em>。按图中顺序，五个差值约为 −0.022、−0.023、+0.040、−0.040、+0.077。保留原始精度，五个差值的算术平均约为 <strong>+0.007</strong>，先取绝对值再平均则为 <strong>0.040</strong>。平均差接近零，部分原因是各项的升降相互抵消。这项复算只描述差值，未作显著性或等效性检验。</p>
+<p><strong>给现有视觉模型补上这 12 个数呢？</strong> 作者用分组岭回归分别调节视觉特征和姿态特征的权重。以身体互动为例，按 18 个模型家族汇总，加入姿态前后，<em>r</em> 从 0.227 升至 0.310。同一模型家族里常有多个相近版本，作者据此以家族为单位做配对单侧置换检验。控制五项比较的错误发现率后，各项校正 P 值均小于 0.001。</p>
+<figure class="frontier-figure" id="research-figure-2" tabindex="-1">
+    <a class="frontier-figure-image" href="../../../research/frontiers/pmid-43213832/figure-5.webp" aria-label="查看原尺寸：每项任务都有蓝红两根柱。加入三维位置和朝向后，五根红柱均高于对应蓝柱，彼此朝向的增幅最大。">
+        <img src="../../../research/frontiers/pmid-43213832/figure-5.webp" alt="每项任务都有蓝红两根柱。加入三维位置和朝向后，五根红柱均高于对应蓝柱，彼此朝向的增幅最大。" width="1599" height="647" loading="lazy" decoding="async">
+        <span class="frontier-figure-open" aria-hidden="true">查看原尺寸</span>
+    </a>
+    <figcaption class="frontier-figure-caption">
+        <p>原文图 5｜同一批 47 段测试视频。蓝色表示单用视觉网络特征，红色表示再加入三维位置和朝向。散点对应 351 个模型，菱形对应 18 个家族，相关系数先经 Fisher z 变换，按家族内、家族间依次取平均，再转回图中的柱高。灰线为分半信度，星号标记经多重比较校正的差异。</p>
+        <p class="frontier-figure-credit">
+            Wenshuo Qin、Leyla Isik，Nature Machine Intelligence（2026），图 5。© The Author(s) 2026。PMC 收录的正式版整图转载，未修改。 · <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13881622.1/PMC13881622.1.pdf#page=5">图表来源</a> · <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>
+        </p>
+    </figcaption>
+</figure>
+<p>图 5 的检验针对这 47 段视频上 18 个家族的总体变化。预测身体互动时，单用 12 个数的 0.550 高于组合模型的 0.310。前者来自单一方案，后者是 18 个家族的等权汇总，两者没有直接做显著性检验。逐个核对图 5 的数据，有 11 个组合超过了单用姿态的表现。若从 351 个结果中挑最高分，还需换一批视频重新验证。</p>
+<h2 id="局限与替代解释">局限与替代解释</h2>
+<p>作者把同一来源的视频扩充到 500 段，其中 14.2% 缺少有效姿态估计，余下 429 段用于两轮十折交叉验证。这次没有采集新增视频的彼此朝向评分。对身体互动，12 维与 270 维的各折平均 <em>r</em> 分别为 <strong>0.233 和 0.259</strong>，均低于原测试集的 0.550 和 0.473，排序也反了。原训练集只有 177 段视频，全身方案却有 270 个特征。扩展后每折约有 386 段训练视频，可能更有利于估计高维模型的参数。但片段构成和评估方法也变了，难以分清各自的影响。<a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13881622.1/42256_2026_1347_MOESM1_ESM.pdf#page=8">补充图 6</a></p>
+<p>按视频拆分能防止同一片段的相邻帧跨组，仍难排除人物、场景重复或预训练数据重叠。扩展分析也只在同一来源内验证。短片缺少实测三维坐标，即便模型能预测观众的印象，也未必量得准两只手之间的距离。下面两项研究设想都需要独立的测力参照。</p>
+<h2 id="对骨关节与康复研究的启发">对骨关节与康复研究的启发</h2>
+<p>膝关节术后练习起立时，治疗师站得近，手上就一定用了力吗？可在治疗师仅通过辅助带提供助力的条件下，同步记录带上拉力，以每次起立的峰值拉力为参照。保留起立全过程的时间顺序，先比较脸部位置与朝向和全身关键点两种输入，再检验增加手腕相对辅助带的运动轨迹能否减少误差。按医院分开训练和测试，确保患者和治疗师都不跨组，报告峰值拉力预测的平均绝对误差（牛顿），并单列遮挡时的识别失败率。</p>
+<h2 id="对中医药研究的启发">对中医药研究的启发</h2>
+<p>太极拳双人推手练习中，两人看起来很同步时，接触力也更平稳吗？可让每对练习者按随机顺序完成定步单推手和保持相近距离、节拍的无接触模仿，同时用校准过的压力阵列测量前臂接触面的压力，按面积换算为法向力。将视频按动作周期切分，请不了解测力结果的观察者独立给每个周期的协调程度打分。先比较二维与三维姿态模型预测协调评分的表现，看无接触时是否也会得到高分。在每对练习者真实接触且平均用力相近的周期内，检验协调评分越高时，力值的标准差是否越小。用双方均未参加训练的新搭档验证，同时报告姿态识别失败率。即使两项指标相关，能否预测平衡功能改善还需另做随访。</p>
+
+    </div>
+</article>
+    </main>
+</body>
+</html>
